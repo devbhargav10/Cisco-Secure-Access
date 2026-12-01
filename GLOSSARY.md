@@ -1,22 +1,32 @@
-# Glossary
+# Cisco Secure Access Glossary
 
-| Term | Meaning |
+| Term | Meaning in this learning repository |
 |---|---|
-| SASE | Secure Access Service Edge; broader networking plus security architecture. |
-| SSE | Security Service Edge; cloud-delivered security capabilities. |
-| SWG | Secure Web Gateway; web traffic security and access policy. |
-| CASB | Cloud Access Security Broker; visibility and control for cloud app use. |
-| DLP | Data Loss Prevention; detection and control of sensitive data exposure/movement. |
-| ZTNA | Zero Trust Network Access; identity/context-based access to specific applications. |
-| IdP | Identity Provider. |
-| AD | Active Directory. |
-| SCIM | System for Cross-domain Identity Management; identity provisioning protocol. |
-| IPsec | Network-layer security protocol suite used to protect IP traffic/tunnels. |
-| RC | Resource Connector; connects supported private resources to the cloud service. |
-| TLS inspection | Inspection of eligible encrypted traffic, subject to policy and trust prerequisites. |
-| Device posture | Endpoint compliance/security signals such as OS, encryption, firewall and EDR state. |
-| Authentication | Establishing who an entity is. |
-| Authorization | Deciding what an authenticated entity may access/do. |
-| HLD | High-Level Design. |
-| LLD | Low-Level Design. |
-| SaaS | Software as a Service. |
+| SSE | Security Service Edge: cloud-delivered security services for users and traffic |
+| SASE | Convergence of networking capabilities and SSE security capabilities |
+| SWG | Secure Web Gateway; applies web access security controls to traffic reaching the service |
+| ZTNA | Zero Trust Network Access; identity- and context-aware access to specific private applications |
+| VPN | Encrypted network connectivity, commonly broader than application-scoped ZTNA |
+| CASB | Cloud Access Security Broker; visibility and controls for cloud service usage |
+| DLP | Data Loss Prevention; detects or controls sensitive-data movement |
+| IdP | Identity Provider; authenticates users and supplies identity assertions/claims |
+| Federation | Trust relationship allowing one identity system to authenticate users for another service |
+| Provisioning | Creation, update or removal of user/group records and entitlements in a target service |
+| Authentication | Establishing who the user is |
+| Authorization | Deciding what the authenticated identity may access |
+| Posture | Device or endpoint state used as an access-context signal |
+| IPsec | Network-layer security protocol suite used to protect site-to-site or remote network tunnels |
+| Traffic steering | Directing selected traffic through a security service or defined path |
+| PAC file | Proxy Auto-Configuration file used by supported clients to select proxy handling |
+| Resource Connector | Connector component that provides a path between Secure Access and private resources |
+| Connector group | Logical grouping/assignment of Resource Connectors |
+| Private resource | Internal application or service made available through a defined private-access policy |
+| TLS inspection | Decryption and inspection of eligible TLS traffic under configured trust and policy conditions |
+| RBI | Remote Browser Isolation; renders browsing activity in an isolated environment |
+| IOC | Indicator of Compromise, such as a malicious domain, hash or IP address |
+| False positive | Benign activity incorrectly identified as a threat or policy violation |
+| False negative | Harmful or disallowed activity not detected |
+| Least privilege | Grant only the access required for a defined role and purpose |
+| Mover / Leaver | Identity lifecycle events for a user changing role or leaving an organization |
+
+Terminology is intentionally concise. Confirm exact Cisco product naming and feature scope in current official documentation.

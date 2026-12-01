@@ -1,12 +1,30 @@
-# Sources and citation policy
+# Sources, Evidence and Citation Policy
 
-**Review date:** 1 December 2026.
+## Source hierarchy
+1. Current Cisco Secure Access official documentation and release notes.
+2. Cisco Developer documentation and API references for integration details.
+3. Cisco-supported configuration guides and product advisories.
+4. Reproducible lab observations from an authorized tenant.
+5. General security standards and reputable technical references for background concepts.
 
-Primary references:
-- Cisco Secure Access Help Center: https://docs.sse.cisco.com/
-- Cisco Developer / DevNet: https://developer.cisco.com/
-- Cisco Support documentation: https://www.cisco.com/c/en/us/support/index.html
+## Recording a source
+For each product-specific claim, record:
+- Page/document title
+- Full URL
+- Access date
+- Product area and feature/version where relevant
+- What the source supports
+- Any tenant-specific item that still needs validation
 
-Phase 7 DLP lessons consulted Cisco Secure Access Help articles for DLP overview, policy management, Real Time DLP rules, SaaS API DLP and SaaS API rules, plus the Cisco DevNet DLP Rule Events API. The Help Center is a dynamic portal; the portal URL is provided rather than inventing deep article URLs. Add exact article URLs, page revisions, and access dates when individually verified.
+## Evidence discipline
+Use these labels consistently:
+- **Documented:** stated in an authoritative source.
+- **Observed:** seen in a tenant or lab; include date and evidence reference.
+- **Practiced:** exercised in a lab or simulation.
+- **Inferred:** reasoned from available facts, but not directly confirmed.
+- **Proposed:** recommended design awaiting approval or validation.
 
-For future claims record document title, exact URL, product/release, access date, and the claim supported. Prefer Cisco primary sources for product behaviour and standards/RFCs for protocol behaviour. Clearly label design recommendations and assumptions separately from documented capabilities.
+Do not turn an inference into a product guarantee. Do not present illustrative ABC Corp values as real environment data. Screenshots, event exports and configuration evidence must be sanitized before inclusion. Never commit API secrets, passwords, tokens, private keys, customer identifiers or sensitive network details.
+
+## Product currency
+Cisco Secure Access interfaces, supported file types, licensing, limits and configuration options can change. Re-check the current documentation before implementation. If a source conflicts with a tenant observation, record the discrepancy rather than silently choosing one.

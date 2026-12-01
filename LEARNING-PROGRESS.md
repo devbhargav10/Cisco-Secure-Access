@@ -1,20 +1,29 @@
-# Learning progress — 1 December 2026
+# Learning Progress
 
-- Phases 1–6: learning completed.
+**Last updated:** 1 December 2026
+
+## Overall status
+- Phases 1–6: completed learning coverage.
 - Phase 7: in progress.
-- Phase 7 Module 1 — Data Loss Prevention: completed.
-- Phase 7 Module 2 — File Inspection and Content Analysis: next.
-- Phase 7 Modules 3–8: remaining.
-- Phases 8–11: remaining.
+- Phase 7 Module 1, Data Loss Prevention: completed study coverage.
+- Phase 7 Module 2, File Inspection and Content Analysis: next module.
+- Phases 8–11: planned.
 
-## Phase 7 checklist
-- [x] 1. Data Loss Prevention (DLP)
-- [ ] 2. File Inspection and Content Analysis
-- [ ] 3. Cloud Malware Protection
-- [ ] 4. Cisco Secure Malware Analytics
-- [ ] 5. AI Guardrails
-- [ ] 6. Remote Browser Isolation
-- [ ] 7. Endpoint Security Integration
-- [ ] 8. Advanced Security Troubleshooting
+## Phase 7 module tracker
 
-This is a learning progress record, not certification of tenant configuration or practical validation. Record lab evidence separately.
+| Module | Topic | Status |
+|---|---|---|
+| 1 | Data Loss Prevention (DLP) | Completed |
+| 2 | File Inspection and Content Analysis | Next |
+| 3 | Cloud Malware Protection | Planned |
+| 4 | Cisco Secure Malware Analytics | Planned |
+| 5 | AI Guardrails | Planned |
+| 6 | Remote Browser Isolation | Planned |
+| 7 | Endpoint Security Integration | Planned |
+| 8 | Advanced Security Troubleshooting | Planned |
+
+## Evidence status
+This progress file records learning status only. It does not assert that features have been configured or verified in a live tenant. Add a dated evidence record when a lab or authorized tenant exercise is performed.
+
+## Next learning objective
+For File Inspection and Content Analysis, cover file extension versus actual format, magic bytes/signatures, static inspection, archive and nested-file handling, document parsing/OCR, encrypted/unsupported/malformed files, and the relationship between file inspection, malware analysis and DLP.

@@ -1,32 +1,38 @@
 # ABC Corp Architecture Overview
 
-Illustrative scenario, not a deployment.
+> Illustrative logical design only. Validate actual product capabilities, configuration and traffic path against the tenant and current Cisco documentation.
 
 ```mermaid
 flowchart TB
- subgraph Branches
-  D[Delhi LAN] --> DR[Edge router/firewall]
-  M[Mumbai LAN] --> MR[Edge router/firewall]
- end
- DR -- Site IPsec --> SA[Cisco Secure Access]
- MR -- Site IPsec --> SA
- AD[Active Directory groups] --> Sync[Provisioning]
- Entra[Entra ID, configured IdP] --> Auth[Federated auth]
- Sync --> SA
- Auth --> SA
- Remote[Remote Windows users] --> Client[Secure Client ZTA]
- Client --> SA
- SA --> SWG[SWG via configured steering]
- SA --> RC[Resource Connector Group]
- RC --> HR[HR Portal 10.10.10.50:443]
- SA --> Internet[Internet/SaaS]
+  subgraph Branches
+    Delhi[Delhi LAN] --> DFW[Delhi edge firewall/router]
+    Mumbai[Mumbai LAN] --> MFW[Mumbai edge firewall/router]
+  end
+  DFW -- Site-to-site IPsec --> SA[Cisco Secure Access]
+  MFW -- Site-to-site IPsec --> SA
+  AD[Active Directory groups] --> Provision[Provisioning / group sync]
+  Entra[Entra ID configured IdP] --> Federation[Federated authentication]
+  Provision --> SA
+  Federation --> SA
+  Remote[Remote Windows user] --> Client[Secure Client / private access]
+  Client --> SA
+  SA --> SWG[SWG for eligible steered web traffic]
+  SA --> RC[Resource Connector group]
+  RC --> HR[HR Portal 10.10.10.50:443]
+  SA --> Web[Internet and SaaS]
 ```
 
-| User group | HR Portal | Finance app | Web |
-|---|---|---|---|
-| HR | Allow | Deny unless approved | SWG if steered |
-| Finance | Deny | Allow | SWG if steered |
-| IT | Explicit approval | Explicit approval | SWG if steered |
-| Contractor | Scoped temporary access | Deny | Defined policy |
+## Role access matrix
 
-Branch IPsec is network connectivity. Remote ZTA is app-scoped. Connector reachability, policy and application authorization are distinct.
+| Persona | HR Portal | Finance application | Internet |
+|---|---|---|---|
+| HR | Allow by scoped policy | Deny by default | SWG when eligible and steered |
+| Finance | Deny by default | Allow by scoped policy | SWG when eligible and steered |
+| IT | Explicit approved access | Explicit approved access | Defined enterprise policy |
+| Contractor | Temporary, narrow access | Deny unless approved | Defined enterprise policy |
+
+## Important distinctions
+- Branch IPsec provides network connectivity; it does not automatically grant application authorization.
+- Remote ZTNA is intended to scope access to defined applications; it is not identical to broad network VPN access.
+- A healthy connector does not prove the target application, DNS, port or application authorization is healthy.
+- AD group synchronization and Entra federation are separate responsibilities in this example.

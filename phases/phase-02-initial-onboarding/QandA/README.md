@@ -1,3 +1,6 @@
-# Phase 2 — QandA
-
-Reserved for onboarding questions, answers and tenant-specific clarifications. Record the question, initial reasoning, corrected explanation and source. Never commit tenant secrets, tokens or passwords.
+# Phase 2 Knowledge Check
+1. What tenant and entitlement facts must be confirmed?
+2. Which inventory items affect connectivity and private access?
+3. Why document bypass/steering scope?
+4. Why start with a pilot and rollback plan?
+5. What evidence constitutes acceptance?

@@ -1,19 +1,29 @@
-# Course roadmap
+# Cisco Secure Access Course Roadmap
 
-| Phase | Theme | Status |
+This index describes the learning journey. Detailed lesson material remains in `phases/`.
+
+| Phase | Focus | Main engineering outcome |
 |---|---|---|
-| 1 | Foundations | Completed |
-| 2 | Initial onboarding and tenant setup | Completed |
-| 3 | Network infrastructure and traffic steering | Completed |
-| 4 | Identity and access policies | Completed |
-| 5 | Internet security / SWG | Completed |
-| 6 | Zero Trust and private access | Completed |
-| 7 | Advanced security | In progress; Module 1 DLP complete, Module 2 next |
-| 8 | VPN and remote access | Planned |
-| 9 | Monitoring, reporting and troubleshooting | Planned |
-| 10 | Integrations and automation | Planned |
-| 11 | Production engineering and architecture | Planned |
+| 1 | Foundations | Explain SSE/SASE, Secure Access and core security services |
+| 2 | Architecture | Identify tenant, identity, network, connector and policy components |
+| 3 | Network onboarding | Plan sites, IPsec, routing, DNS and traffic steering |
+| 4 | Identity and access | Explain federation, provisioning, groups, authentication and authorization |
+| 5 | Internet security | Understand SWG, DNS security, TLS inspection and threat controls |
+| 6 | Zero Trust and private access | Design identity-aware access to private applications |
+| 7 | Advanced security | Study DLP, file inspection, malware protection, AI guardrails and RBI |
+| 8 | VPN and remote access | Compare network-level remote access and application-scoped access |
+| 9 | Monitoring and operations | Investigate events, reports, service health and incidents |
+| 10 | Integrations and automation | Explore APIs, identity integrations and repeatable operations |
+| 11 | Production engineering | Produce deployment patterns, validation, resilience and runbooks |
 
-Phases 1–6 are marked complete based on the learning progress recorded in our lessons. Later phase themes are a working roadmap and can be refined against the actual syllabus. A learning-complete status does not imply hands-on deployment or production validation.
+## Learning method for each module
+1. Establish terminology and the security problem being solved.
+2. Map architecture and the end-to-end traffic or data flow.
+3. Identify the relevant Cisco Secure Access configuration areas.
+4. Walk through an ABC Corp scenario.
+5. Perform a lab or simulation where access permits.
+6. Record troubleshooting signals, failure modes and evidence.
+7. Complete scenario questions and document unresolved assumptions.
 
-Each module should capture objectives, concepts, architecture, enterprise example, policy/configuration concepts, operations, troubleshooting, QandA, and sources.
+## Completion criteria
+A module is not complete merely because its concepts have been read. Record what was studied, what was practiced, and what was verified in a tenant separately. Product-specific steps must be checked against current Cisco documentation.

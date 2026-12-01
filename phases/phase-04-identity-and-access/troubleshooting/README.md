@@ -1,9 +1,3 @@
-# Phase 4 — Troubleshooting
+# Phase 4 Identity and Access Troubleshooting
 
-- Confirm exact user identity and authentication result.
-- Inspect IdP claims/attributes and directory group membership.
-- Check provisioning/SCIM health and last successful sync.
-- Check nested/overlapping group membership.
-- Review policy match, precedence, scope and resource association.
-- Compare expected vs observed identity in events.
-- Test with known authorised and unauthorised accounts.
+Use the identity-first chain: source of truth → group membership → sync → authentication → user mapping → resource → matched policy → session → app permissions. For each issue, capture user (privacy-minimized), timestamp, expected/observed result, event and test evidence.

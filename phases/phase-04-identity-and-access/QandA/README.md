@@ -1,7 +1,7 @@
-# Phase 4 — QandA
-
-**Q: A user authenticates successfully but gets access they should not have. What do you inspect?**  
-A: Group membership, overlapping groups, provisioning freshness, policy scope/precedence and resource mapping. Authentication success does not prove correct authorisation.
-
-**Q: Should an identity always be deleted immediately to revoke access?**  
-A: Follow the lifecycle process: disable/revoke as appropriate, revoke active sessions where supported, preserve audit evidence, and verify provisioning sync. Do not destroy evidence or bypass governance.
+# Phase 4 Knowledge Check
+1. Distinguish identity provisioning, authentication and authorization.
+2. Why may AD groups and federated IdP be separate components?
+3. What evidence confirms group synchronization?
+4. Design an HR-to-Finance mover validation.
+5. How would you troubleshoot unexpected allow and unexpected deny?
+6. Why is app-side authorization still required?

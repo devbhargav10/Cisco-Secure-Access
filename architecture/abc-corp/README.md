@@ -1,15 +1,35 @@
-# ABC Corp — enterprise case study
+# ABC Corp | Illustrative Enterprise Case Study
 
-Illustrative design, not a deployed customer environment.
+ABC Corp is a fictional learning scenario used to test architecture and troubleshooting concepts. It is not a real customer environment and does not represent an implemented tenant.
 
-Known lesson context:
+## Scenario assumptions
 - Approximately 300 employees.
-- Delhi was named in the lesson brief; exact site count and other location details need confirmation.
-- Private internal HR web application.
-- Active Directory identity/group context in the learning scenario.
-- Branch connectivity intended to use IPsec.
-- Private HR access specifically uses the Resource Connector / private ZTNA path.
-- Internet browsing is protected through SWG/proxy where traffic is steered.
-- HR group should access HR portal; this does not grant access to unrelated private resources.
+- Delhi and Mumbai branch offices.
+- Approximately 100 remote Windows users.
+- Active Directory is the directory/group source in the learning model.
+- Microsoft Entra ID is the configured federated identity provider in the example.
+- HR Portal: `10.10.10.50:443`.
+- HR group receives HR Portal access; Finance is denied by default.
+- IT access is explicit and approved; contractor access is temporary and narrowly scoped.
 
-Goals: least privilege, separate internet and private-app paths, identity-aware access, visibility and testable operations. See HLD, LLD and flow diagrams.
+## Access design
+- Branch site connectivity is modelled using IPsec.
+- Remote HR access is modelled using client-based, application-scoped ZTNA/private access.
+- Resource Connector groups provide the private-resource path in the example.
+- SWG applies only to eligible internet traffic that is actually steered to the service.
+- Application-side authentication and authorization remain separate controls.
+
+## Identity lifecycle example
+When a user moves from HR to Finance:
+1. Remove the old HR group membership.
+2. Add the Finance group membership.
+3. Confirm provisioning/group synchronization.
+4. Test that HR Portal access is denied.
+5. Test expected Finance access.
+6. Review active sessions and application-side entitlements.
+
+For a leaver, disable/deprovision the identity, address existing sessions according to the design, and verify access is revoked at both the access layer and application layer.
+
+## Related documents
+- [Architecture overview](architecture-overview.md)
+- [Validation plan](validation-plan.md)

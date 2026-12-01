@@ -1,3 +1,3 @@
-# Phase 2 — Troubleshooting
+# Phase 2 Troubleshooting
 
-Check tenant access and role assignment, feature entitlement/licensing, service status, DNS/domain prerequisites and change propagation. Record timestamps and exact error messages; redact tenant identifiers and secrets before sharing.
+Separate readiness/configuration issues from runtime failures. Verify prerequisites and tenant scope first; then isolate identity, connectivity, resource reachability, policy and event evidence. Change one layer at a time and record a retest.
