@@ -1,32 +1,38 @@
 # Cisco Secure Access | Learning, Architecture and Engineering Reference
 
-A structured learning and engineering portfolio for Cisco Secure Access. This repository connects product concepts to traffic flows, identity and access decisions, enterprise architecture, validation and troubleshooting.
+A structured learning and engineering portfolio connecting Cisco Secure Access concepts to traffic flows, identity and access decisions, enterprise architecture, validation and troubleshooting.
 
-> **Status (8 December 2026):** Phases 1–6 have completed learning coverage. Phase 7 is in progress; Modules 1–5 have completed study coverage. Modules 6–8 and Phases 8–11 remain to be studied. This is a learning record, not proof of production deployment.
+> **Learning status (8 December 2026):** Phases 1–6 have completed learning coverage. Phase 7 is in progress; Modules 1–5 are completed for study (5/8). Modules 6–8 and Phases 8–11 remain to be studied. This is a learning record, not proof of production deployment.
 
 ## Start here
+
 - [Course roadmap](COURSE-ROADMAP.md)
-- [Depth map](DEPTH-MAP.md)
+- [Repository depth map](DEPTH-MAP.md)
 - [Learning progress](LEARNING-PROGRESS.md)
+- [Course phases](phases/README.md)
+- [Phase 7 — Advanced Security](phases/phase-07-advanced-security/README.md)
 - [Fundamentals](fundamentals/README.md)
 - [Architecture index](architecture/README.md)
 - [ABC Corp case study](architecture/abc-corp/README.md)
 - [Glossary](GLOSSARY.md)
 - [Sources and verification policy](SOURCES.md)
 - [Engineering checklists](course-material/engineering-checklists.md)
-- [Consolidated session notes](course-material/learning-notes-from-session.md)
-- [Phase 7 — Advanced Security](phases/Phase%207/README.md)
+- [Consolidated cross-phase notes](course-material/learning-notes-from-session.md)
 
 ## Repository conventions
-- Use the established `phases/Phase N/Module N - Topic/` folder convention. Keep each phase's `QandA/` and `troubleshooting/` inside its Phase folder. Do not create parallel kebab-case phase trees.
-- Each phase should have `QandA/` and `troubleshooting/` material; module-level equivalents should be added where useful.
+
+- `phases/` is the only canonical home for ordered course phases.
+- Use the existing lowercase kebab-case convention: `phases/phase-NN-topic/`.
+- Keep each phase's `QandA/` and `troubleshooting/` inside its phase folder; keep module-specific equivalents beside the module.
+- Do not create parallel phase trees at the repository root or duplicate a phase under another naming convention.
 - Use Mermaid for editable architecture, sequence, decision and troubleshooting diagrams.
 - Record source URLs and access dates for product-specific claims.
 - Use the ABC Corp scenario as an illustrative design only. Clearly label assumptions.
 - Distinguish documented product behaviour, general security principles, design recommendations and items requiring tenant/lab validation.
 
 ## Evidence labels
-- **Studied:** covered in learning notes or course material.
+
+- **Studied:** covered in lesson notes or course material.
 - **Practiced:** worked through a lab, simulation or repeatable exercise.
 - **Tenant-verified:** observed in an authorised Cisco Secure Access tenant with timestamped evidence.
 - **Proposed:** design recommendation not yet implemented or verified.
