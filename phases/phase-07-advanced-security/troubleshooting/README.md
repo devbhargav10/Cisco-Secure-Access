@@ -1,18 +1,34 @@
-# Phase 7 — Advanced security troubleshooting
+# Phase 7 — Advanced Security Troubleshooting
 
+## Universal inspection decision tree
 ```mermaid
 flowchart TD
- A[Expected security outcome missing] --> B{Activity in coverage?}
- B -->|No| C[Check steering, connector, API integration]
- B -->|Yes| D{Could content be inspected?}
- D -->|No| E[Encryption, format, size, parser support]
- D -->|Yes| F{Detection matched?}
- F -->|No| G[Classification, labels, signature, scope]
- F -->|Yes| H{Enforcement configured?}
- H -->|No| I[Monitor / allow / warn]
- H -->|Yes| J[Enforcement point and event evidence]
+ A[Security outcome unexpected] --> B{Correct traffic or data path?}
+ B -->|No| C[Check steering, tunnel, proxy, connector or API integration]
+ B -->|Yes| D{Feature and content supported?}
+ D -->|No| E[Check app, file type, direction, size, encryption and limits]
+ D -->|Yes| F{Inspection prerequisites met?}
+ F -->|No| G[Check TLS decryption, API authorisation and certificates]
+ F -->|Yes| H{Identity, destination and activity in scope?}
+ H -->|No| I[Check group mapping, rule scope, exclusions and precedence]
+ H -->|Yes| J{Detection matched?}
+ J -->|No| K[Review classification, detector, extraction and evidence]
+ J -->|Yes| L{Expected enforcement configured?}
+ L -->|No| M[Monitor / Allow / Warn action]
+ L -->|Yes| N[Correlate enforcement point and event]
 ```
 
-For DLP, identify real-time vs SaaS API path; check identity/app/activity scope; TLS/API prerequisites; classification and file-label match; format/size/nesting support; encrypted-content handling; configured action; and correct report/event timestamp.
+## Cross-module investigation checklist
+- Prove traffic steering or SaaS API coverage before evaluating the detector.
+- Confirm feature entitlement, supported content and protocol.
+- Verify TLS inspection, certificate trust, API authorisation or other prerequisites.
+- Confirm effective identity, group membership, destination, activity and direction.
+- Review classification, file labels, hash, parser and inspection result.
+- Distinguish detection, verdict, alert and enforcement.
+- Review Monitor/Allow/Warn/Block action, rule precedence and exceptions.
+- Correlate timestamps, event IDs, endpoint, identity and network evidence.
+- Use synthetic/benign test data; never expose secrets in notes or tickets.
 
-Collect timestamp/time zone, redacted user, device, destination/app, activity, file type/size, matched rule, action, event ID, policy version and connector/API health. Never commit credentials or sensitive samples.
+## Module-specific playbooks
+- [Module 2 — File Inspection troubleshooting](module-02-file-inspection-content-analysis/troubleshooting/README.md)
+- [Module 5 — AI Guardrails troubleshooting](module-05-ai-guardrails/troubleshooting/README.md)
