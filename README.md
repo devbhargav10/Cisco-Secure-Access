@@ -15,10 +15,10 @@ A structured learning and engineering portfolio for Cisco Secure Access. This re
 - [Sources and verification policy](SOURCES.md)
 - [Engineering checklists](course-material/engineering-checklists.md)
 - [Consolidated session notes](course-material/learning-notes-from-session.md)
-- [Phase 7 — Advanced Security](phases/phase-07-advanced-security/README.md)
+- [Phase 7 — Advanced Security](phases/Phase%207/README.md)
 
 ## Repository conventions
-- Keep phase and module learning content under `phases/` and the established phase-specific directories. Existing historical folders are preserved; avoid deleting or renaming material without a deliberate migration.
+- Use the established `phases/Phase N/Module N - Topic/` folder convention. Keep each phase's `QandA/` and `troubleshooting/` inside its Phase folder. Do not create parallel kebab-case phase trees.
 - Each phase should have `QandA/` and `troubleshooting/` material; module-level equivalents should be added where useful.
 - Use Mermaid for editable architecture, sequence, decision and troubleshooting diagrams.
 - Record source URLs and access dates for product-specific claims.
