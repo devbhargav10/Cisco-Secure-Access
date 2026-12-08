@@ -159,3 +159,48 @@ Mark this module **completed** only after the lesson has been taught and the lea
 Use the Cisco Secure Access Help Center as the authoritative starting point for product-specific capabilities, supported file types, limits, policy actions and current UI behaviour: https://docs.sse.cisco.com/
 
 This module intentionally separates general file-security engineering concepts from product-specific claims. Add exact Cisco article links and access dates only after verifying the article and the tenant feature/version. Do not infer that a generic inspection concept is necessarily available in every Secure Access licence or traffic path.
+
+
+## Additional architecture diagrams
+
+### File inspection pipeline
+```mermaid
+flowchart TD
+ A[File transfer enters eligible path] --> B[Identify: extension, MIME, signature]
+ B --> C[Structural parser]
+ C --> D{Can content be extracted?}
+ D -->|No| X[Uninspectable handling per policy]
+ D -->|Yes| E[Extract text, metadata, objects and archive members]
+ E --> F[DLP classification]
+ E --> G[Malware reputation / analysis]
+ F --> H[Policy decision]
+ G --> H
+ H --> I[Allow / Monitor / Warn / Block]
+```
+
+### Encryption boundaries
+```mermaid
+flowchart LR
+ A[HTTPS session] --> B{TLS inspection?}
+ B -->|No| C[Payload remains opaque to intermediary]
+ B -->|Yes| D[Transport payload visible]
+ D --> E{File itself encrypted?}
+ E -->|Yes| F[Inner content may remain opaque]
+ E -->|No| G[Parser attempts supported extraction]
+ G --> H{Format supported and valid?}
+ H -->|No| I[Uninspectable handling]
+ H -->|Yes| J[Content available to downstream engines]
+```
+
+### DLP detector concepts
+```mermaid
+flowchart TD
+ A[Extracted content] --> B[Regex / keyword detectors]
+ A --> C[Fingerprint comparison using indexed template]
+ B --> D[Proximity and context checks]
+ C --> E[Match evidence]
+ D --> E
+ E --> F[Identification]
+ F --> G[Classification]
+ G --> H[Policy scope and action]
+```
