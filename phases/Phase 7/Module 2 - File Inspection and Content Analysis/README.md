@@ -87,3 +87,19 @@ ABC Corp employees exchange HR documents and archives. An employee uploads `empl
 ## 10. Evidence and product validation
 
 The concepts above are study notes. Validate exact supported file types, limits, policy behaviour, UI labels and enforcement semantics against the current Cisco Secure Access documentation and the authorized tenant before using them in production.
+
+
+## Additional detector architecture
+
+### DLP detector concepts
+```mermaid
+flowchart TD
+ A[Extracted content] --> B[Regex / keyword detectors]
+ A --> C[Fingerprint comparison using indexed template]
+ B --> D[Proximity and context checks]
+ C --> E[Match evidence]
+ D --> E
+ E --> F[Identification]
+ F --> G[Classification]
+ G --> H[Policy scope and action]
+```
