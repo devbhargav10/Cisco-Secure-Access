@@ -4,7 +4,7 @@
 
 ## Overall status
 - Phases 1–6: completed learning coverage.
-- Phase 7: in progress.
+- Phase 7: in progress — Modules 1–5 completed study.
 - Phase 7 Modules 1–5: completed study coverage.
 - Phase 7 Modules 6–8: not yet studied.
 - Phases 8–11: planned.
