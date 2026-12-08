@@ -1,14 +1,13 @@
 # Learning Progress
 
-**Last updated:** 5 December 2026
+**Last updated:** 8 December 2026
 
 ## Overall status
 - Phases 1–6: completed learning coverage.
 - Phase 7: in progress.
-- Phase 7 Module 1, Data Loss Prevention: completed study coverage.
-- Phase 7 Module 2, File Inspection and Content Analysis: completed study coverage.
-- Phase 7 Module 3, Cloud Malware Protection: started; study not yet marked complete.
-- Modules 4–8 and Phases 8–11: planned.
+- Phase 7 Modules 1–4: completed study coverage.
+- Phase 7 Modules 5–8: not yet studied.
+- Phases 8–11: planned.
 
 ## Phase 7 module tracker
 
@@ -16,17 +15,24 @@
 |---|---|---|
 | 1 | Data Loss Prevention (DLP) | Completed study |
 | 2 | File Inspection and Content Analysis | Completed study |
-| 3 | Cloud Malware Protection | In progress |
-| 4 | Cisco Secure Malware Analytics | Planned |
-| 5 | AI Guardrails | Planned |
-| 6 | Remote Browser Isolation | Planned |
-| 7 | Endpoint Security Integration | Planned |
-| 8 | Advanced Security Troubleshooting | Planned |
+| 3 | Cloud Malware Protection | Completed study |
+| 4 | Cisco Secure Malware Analytics | Completed study |
+| 5 | AI Guardrails | Not yet studied |
+| 6 | Remote Browser Isolation | Not yet studied |
+| 7 | Endpoint Security Integration | Not yet studied |
+| 8 | Advanced Security Troubleshooting | Not yet studied |
+
+## Recent learning additions
+- Module 2: proximity, regex, indexing templates, identification versus classification; file signatures, parsing, archives, OCR and encryption boundaries.
+- Module 3: hash reputation, static and dynamic analysis, inline versus delayed verdicts, enforcement and troubleshooting.
+- Module 4: Secure Malware Analytics sandboxing, detonation reports, behavioural evidence, IOCs, verdict interpretation, integration concepts and investigation workflow.
 
 ## Evidence status
-This progress file records learning status only. It does not assert that features have been configured or verified in a live tenant. Add a dated evidence record when a lab or authorized tenant exercise is performed.
+This file records learning status only. It does not assert that features have been configured or verified in a live tenant. Keep the following evidence levels separate:
+- **Studied:** covered in lesson notes and knowledge checks.
+- **Practiced:** completed in a repeatable lab or simulation.
+- **Tenant-verified:** observed in an authorised Cisco Secure Access tenant with timestamped evidence.
+- **Proposed:** design recommendation not yet implemented or verified.
 
-## Current learning objective
-Continue Module 3 end-to-end: malware protection architecture, inspection and verdict lifecycle, reputation and behavioral analysis concepts, enforcement outcomes, visibility, bypasses and inspection limitations, operational troubleshooting, and the relationship between cloud malware protection, DLP, SWG, and Cisco Secure Malware Analytics.
-
-Mark the module complete only after the lesson and scenario knowledge checks have been completed. Keep studied, practiced, and tenant-verified evidence separate.
+## Next learning objective
+Continue with Module 5 — AI Guardrails. Maintain complete module-sized study notes, architecture and enterprise scenarios, knowledge checks, troubleshooting guidance and source references.
