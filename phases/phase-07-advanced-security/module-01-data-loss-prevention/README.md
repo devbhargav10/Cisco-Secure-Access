@@ -61,3 +61,45 @@ SWG governs eligible web traffic; CASB provides cloud-app visibility/control; DL
 Cisco Secure Access Help Center — DLP overview, policy management, Real Time DLP rules, SaaS API DLP/rules: https://docs.sse.cisco.com/  
 Cisco DevNet — DLP Rule Events API: https://developer.cisco.com/  
 Lesson research consulted Cisco pages updated around 23 Nov 2026. Portal links are used rather than unverified deep article URLs.
+
+## Architecture and rule-evaluation diagrams
+
+### Real-time and SaaS API DLP coverage
+```mermaid
+flowchart LR
+ subgraph Inline[Inline / real-time DLP]
+  U[User activity] --> ST[Traffic steering]
+  ST --> TLS[Eligible HTTPS inspection]
+  TLS --> DET[Content identification and classification]
+  DET --> RULE[DLP rule: identity, app, activity]
+  RULE --> ACT{Action}
+  ACT -->|Allow / Monitor| DEST[Destination]
+  ACT -->|Warn / Block| ENF[Enforcement and event]
+ end
+ subgraph API[SaaS API DLP]
+  TEN[SaaS tenant] --> AUTH[Authorised API integration]
+  AUTH --> DISC[Discovery / supported content scan]
+  DISC --> CLASS[Classification and rule evaluation]
+  CLASS --> REM[Supported remediation and event]
+ end
+```
+
+### DLP decision sequence
+```mermaid
+sequenceDiagram
+ participant U as User
+ participant P as Traffic path / SaaS API
+ participant D as DLP engine
+ participant R as Policy rule
+ participant L as Logs
+ U->>P: Upload, share or store content
+ P->>D: Eligible content and context
+ D->>D: Identify and classify content
+ D->>R: Evaluate scope and conditions
+ alt Monitor / Allow
+  R-->>P: Permit and/or record
+ else Warn / Block
+  R-->>P: Enforce configured response
+ end
+ P->>L: Record event and outcome
+```
