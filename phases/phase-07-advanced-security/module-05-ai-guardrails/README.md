@@ -56,7 +56,7 @@ Prompt inspection helps identify sensitive data or hostile instructions before t
 
 **Application-specific limitation:** Cisco's current rule guidance states that Microsoft Copilot is supported in the Prompt direction only. Do not assume response inspection for Copilot. Check the current supported-application matrix before rollout.
 
-Rules can also include uploaded files embedded in prompts. The rule workflow can use data classifications and file-label criteria. The supported document types for file-label scanning are listed in Cisco's current documentation; do not assume every binary, archive or file type is covered.
+Rules can also include uploaded files embedded in prompts. Cisco's current workflow supports data classifications and file controls. File controls include specific file labels (or files with no labels), file size and file type. Data classifications can be combined with file-label criteria; when both are configured, a DLP event can be raised when a selected classification and/or configured label is detected according to the rule logic. You cannot select both specific file labels and the separate 'files with no labels' option in the same rule. File-label scanning is limited to documented types such as .doc, .pdf, .rtf, .xls, .ppt, .odp, .ods, .odt, .pptx, .xlsx, .docx and .eml. Confirm the current supported list and rule semantics in Cisco Help.
 
 ## 4. How AI Guardrails fits with DLP
 
@@ -112,10 +112,10 @@ The current Cisco workflow is **Secure → Policy → Data Loss Prevention Polic
 
 1. **General settings:** choose a clear rule name, description and severity appropriate to business risk.
 2. **Data classifications:** select built-in AI Guardrails classifications or custom classifications supported by the platform. Use the classification preview to understand included identifiers.
-3. **File controls:** define file-related criteria where applicable. Cisco's workflow supports data-classification or file-label criteria; these are alternative criteria in a single rule, not a combination of both. Confirm the current supported file-label list.
+3. **File controls:** configure specific file labels or files with no labels, file size and/or file type as applicable. Data classifications can be combined with file-label criteria. The specific-label and no-label options are mutually exclusive. Confirm supported formats and current rule semantics in Cisco Help.
 4. **Identities:** select users/groups/devices in scope. Validate directory synchronisation and group membership.
 5. **Destinations:** select supported AI applications. For each application, choose Prompt, Response or Prompt & Response as supported. Microsoft Copilot is currently Prompt-only according to the rule guide.
-6. **Action:** choose Monitor or Block according to rollout stage and risk appetite.
+6. **Action:** choose Monitor or Block according to rollout stage and risk appetite. Monitor records matching uploads/form submissions; Block prevents matching uploads/form submissions in supported workflows.
 7. **Notifications:** configure pop-up and/or email notifications for violations where appropriate and supported.
 8. **Enable and validate:** test approved benign cases, verify events and ensure the expected direction is inspected.
 
@@ -325,7 +325,7 @@ Use synthetic data only. Do not submit real credentials, customer data, employee
 ## 16. Sources and product verification
 
 Primary Cisco sources consulted:
-- [Add an AI Guardrails Rule to the Data Loss Prevention Policy](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/add_an_ai_guardrails_rule_to_the_data_loss_prevention_policy.html) — updated 7 December 2026.
+- [Add an AI Guardrails Rule to the Data Loss Prevention Policy](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/add_an_ai_guardrails_rule_to_the_data_loss_prevention_policy.html) — updated 7 December 2026. The page documents HTTPS inspection prerequisites, data-classification and file-control criteria, identity/destination selection, Prompt/Response direction support, Monitor/Block and notifications.
 - [AI Guardrails Data Classifications](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/ai-guardrails-data-classification-intro/manage-ai-guardrail-classifications.html).
 - [Cisco Secure Access Design Guide](https://www.cisco.com/c/en/us/solutions/collateral/cisco-validated/security/csa-design-guide.html).
 - [Security Insights Dashboard](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/dashboards-overview-intro/security-insights-dashboard.html).
