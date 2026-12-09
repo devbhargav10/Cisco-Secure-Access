@@ -326,9 +326,12 @@ Use synthetic data only. Do not submit real credentials, customer data, employee
 
 Primary Cisco sources consulted:
 - [Add an AI Guardrails Rule to the Data Loss Prevention Policy](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/add_an_ai_guardrails_rule_to_the_data_loss_prevention_policy.html) — updated 7 December 2026. The page documents HTTPS inspection prerequisites, data-classification and file-control criteria, identity/destination selection, Prompt/Response direction support, Monitor/Block and notifications.
+- [Manage the Data Loss Prevention Policy](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/manage-data-protection-policies.html) — updated 7 December 2026; includes the streamed-response enforcement caveat below.
 - [AI Guardrails Data Classifications](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/ai-guardrails-data-classification-intro/manage-ai-guardrail-classifications.html).
 - [Cisco Secure Access Design Guide](https://www.cisco.com/c/en/us/solutions/collateral/cisco-validated/security/csa-design-guide.html).
 - [Security Insights Dashboard](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/dashboards-overview-intro/security-insights-dashboard.html).
 - [Cisco AI Defense Data Sheet](https://www.cisco.com/c/en/us/products/collateral/security/ai-defense/ai-defense-ds.html).
+
+**Important streaming-response caveat:** Cisco's 7 December 2026 DLP policy documentation notes that for supported streamed responses, if DLP returns BLOCK, SWG terminates the stream and redirects the user; however, this does not guarantee all streamed content was withheld. Do not describe response blocking as a perfect retroactive or zero-byte disclosure guarantee. Validate the specific application, login state, streaming behaviour and policy path.
 
 Feature availability, supported apps, direction coverage, file types, UI labels and enforcement behaviour can change. Re-check Cisco documentation and tenant entitlement before implementing a production policy.
