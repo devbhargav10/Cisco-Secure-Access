@@ -32,3 +32,13 @@
 
 ## Completion record
 The learner studied the full module and requested the module be marked complete on 8 December 2026. This records learning, not hands-on tenant verification.
+
+
+## Current Cisco DLP identifier notes
+- Custom identifiers can combine terms and regex patterns with threshold/unique-threshold and proximity qualifiers. Cisco's current Built-in Data Identifiers guide documents up to 100 terms, up to 10 regex patterns, and pattern lengths of 3–1,000 characters.
+- The built-in regex for a built-in identifier is not necessarily editable; use a custom identifier when a custom pattern is required.
+- Word-boundary behavior matters: an alphanumeric character adjacent to a match can prevent the custom identifier from matching as expected.
+- Cisco documentation currently describes different proximity distances in different contexts (10-term example in DLP best practices; 20 terms in the Built-in Data Identifiers custom-identifier guide). Do not generalize one distance across all DLP identifiers.
+- “Indexing template” in these notes describes preparing reference data for fingerprint/index comparison; confirm the exact product workflow and availability before treating it as a Secure Access UI setting.
+
+Source: [Built-in Data Identifiers — Cisco Secure Access Help](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/built-in-data-identifiers-intro/built-in_data_identifiers.html).
