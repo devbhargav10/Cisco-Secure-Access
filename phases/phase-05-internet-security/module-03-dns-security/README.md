@@ -41,3 +41,18 @@ If a domain is not blocked:
 5. Review events and test again.
 
 Do not conclude that SWG is broken solely because DNS security did not block a URL path.
+
+
+## DNS security decision path
+```mermaid
+flowchart TD
+ E[Endpoint requests a domain] --> R[Configured DNS resolver]
+ R --> S[Secure Access DNS security evaluation]
+ S --> V{Domain policy / reputation verdict}
+ V -->|Block| B[Return block or sinkhole response as configured]
+ V -->|Allow| A[Return DNS answer]
+ A --> W[Subsequent web request]
+ W --> SWG[SWG evaluates eligible steered web traffic]
+ SWG --> LOG[Correlate DNS and web events]
+ B --> LOG
+```
