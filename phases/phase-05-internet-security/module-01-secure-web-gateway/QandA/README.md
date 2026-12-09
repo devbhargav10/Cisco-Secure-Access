@@ -1,4 +1,4 @@
-# Module 5.1 — Secure Web Gateway (SWG) — Knowledge Check
+# Module 1 — Secure Web Gateway (SWG) — Knowledge Check
 
 1. What is the difference between a proxy, traffic steering and SWG?
    - **Answer guidance:** A proxy forwards requests, steering directs traffic, and SWG applies security evaluation and enforcement.
