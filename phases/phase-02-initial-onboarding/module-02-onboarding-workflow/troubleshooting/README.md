@@ -1,7 +1,8 @@
 # Onboarding Workflow Troubleshooting
 
 ```mermaid
-flowchart TD\ Deploy[Onboarding test fails] --> Stage[Identify failed stage]
+flowchart TD
+ Deploy[Onboarding test fails] --> Stage[Identify failed stage]
  Stage --> Tenant[Tenant/entitlement]
  Stage --> Identity[Identity/provisioning/authentication]
  Stage --> Network[Network/DNS/steering]
