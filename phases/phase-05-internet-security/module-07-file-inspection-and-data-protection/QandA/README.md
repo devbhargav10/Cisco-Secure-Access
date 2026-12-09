@@ -1,19 +1,14 @@
 # Module 7 — File Inspection and Data Protection — Knowledge Check
 
-1. What is the difference between a proxy, traffic steering and SWG?
-   - **Answer guidance:** A proxy forwards requests, steering directs traffic, and SWG applies security evaluation and enforcement.
-
-2. Why does a PAC file not prove that every Windows application is protected?
-   - **Answer guidance:** PAC primarily configures supported browser proxy behavior; other applications may use different paths.
-
-3. Why are DNS security and SWG complementary?
-   - **Answer guidance:** DNS security evaluates domain resolution; SWG can inspect steered web requests, URLs and content.
-
-4. Why does TLS inspection require endpoint certificate trust?
-   - **Answer guidance:** The endpoint must trust the certificate presented during the inspection/decryption process.
-
-5. What should be checked before changing an internet access rule?
-   - **Answer guidance:** Prove the traffic path, service scope, identity/destination match, policy action and event evidence.
-
-6. What is the difference between malware inspection and DLP?
-   - **Answer guidance:** Malware inspection looks for malicious content; DLP evaluates sensitive information and transfer authorization.
+1. **Why is a filename extension insufficient to identify a file?**
+   - Extensions can be renamed or spoofed; use content signatures and structural parsing where supported.
+2. **What is the difference between file inspection, DLP and malware analysis?**
+   - File inspection identifies/parses content; DLP detects sensitive data and evaluates policy; malware analysis evaluates maliciousness.
+3. **What is the difference between TLS encryption and file-level encryption?**
+   - TLS protects the transport session; file-level encryption protects the file itself and may keep its contents unreadable after TLS decryption.
+4. **Why might an archive not be fully inspected?**
+   - Size, expansion ratio, nesting depth, member count, unsupported format, corruption, password protection or timeout limits.
+5. **Does inability to parse a file mean it is safe?**
+   - No. It means the content was not fully inspected; apply the configured uninspectable-content handling policy.
+6. **What should be recorded during a file-inspection incident?**
+   - User, destination, activity, file hash/type/size, actual inspection path, parser result, encryption/limits, detector match, rule action and enforcement event.
