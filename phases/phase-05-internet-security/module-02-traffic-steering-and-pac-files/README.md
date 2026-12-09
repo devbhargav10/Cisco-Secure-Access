@@ -1,4 +1,4 @@
-# Module 5.2 — Traffic Steering and PAC Files
+# Module 2 — Traffic Steering and PAC Files
 
 
 ## Traffic steering methods
@@ -51,3 +51,17 @@ A design to evaluate is network tunnels for Delhi and Mumbai branch traffic, Sec
 - Check direct/bypass destinations.
 - Confirm public IP/egress and Secure Access event evidence where applicable.
 - Test a known allowed and known blocked destination.
+
+
+## Traffic-path decision diagram
+```mermaid
+flowchart TD
+ A[Application request] --> B{PAC / client / tunnel steering applies?}
+ B -->|Proxy| C[Forward to configured proxy]
+ B -->|Tunnel or client| D[Send through configured Secure Access path]
+ B -->|Direct / bypass| E[Direct destination path]
+ C --> F[Applicable SWG policy]
+ D --> F
+ E --> G[Outside this proxy inspection path]
+ F --> H[Capture matched rule and event]
+```
