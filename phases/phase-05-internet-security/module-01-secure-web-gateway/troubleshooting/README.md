@@ -1,4 +1,4 @@
-# Module 5.1 — Secure Web Gateway (SWG) — Troubleshooting
+# Module 1 — Secure Web Gateway (SWG) — Troubleshooting
 
 ## Investigation sequence
 
