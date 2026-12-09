@@ -28,3 +28,17 @@ Priya can access the HR Portal. Rahul can access the Finance App. Neither should
 - An access rule determines which identities may use that path.
 
 Do not treat these terms as interchangeable.
+
+
+## Connectivity scope comparison
+```mermaid
+flowchart LR
+ U[Remote user] --> VPN[Network VPN]
+ VPN --> NET[Authorized network ranges]
+ U --> ZTA[Zero Trust Access]
+ ZTA --> RULE[Identity and resource policy]
+ RULE -->|Allowed| APP[Specific private application]
+ RULE -->|Denied| BLOCK[No application path]
+```
+
+The diagram is conceptual: a VPN can also be constrained by ACLs and policy, and ZTA still depends on network reachability and application authorization. Compare the effective access scope, not product labels alone.
