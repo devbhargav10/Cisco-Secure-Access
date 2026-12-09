@@ -22,3 +22,30 @@ flowchart TD\ Request[Access request] --> Identity[Authenticated identity]
 ```
 
 Test expected permits and denials with separate test identities and retain matched-rule evidence. Secure Access authorization and application authorization are complementary.
+
+
+## Consolidated identity-to-policy troubleshooting
+
+Unexpected access can result from stale provisioning, incorrect group mapping, overlapping group membership, broad rule scope or unexpected rule precedence. Confirm the identity and its current group context first, then inspect the requested resource, matching conditions, rule order and final action. Test both allowed and denied identities. Authentication success does not grant blanket authorization, and application-side permissions remain a separate control.
+
+```mermaid
+sequenceDiagram
+ participant U as User
+ participant ID as IdP / identity source
+ participant SY as Provisioning
+ participant SA as Secure Access
+ participant APP as Application
+ U->>ID: Authenticate
+ ID-->>U: Authentication result
+ ID->>SY: User/group source data
+ SY->>SA: Provisioned identity context
+ U->>SA: Request resource
+ SA->>SA: Match identity, groups, conditions and rule order
+ alt Policy allows
+  SA->>APP: Forward permitted request
+  APP->>APP: Evaluate application authorization
+  APP-->>U: Application result
+ else Policy denies
+  SA-->>U: Deny and log decision
+ end
+```
