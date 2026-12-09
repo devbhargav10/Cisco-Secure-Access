@@ -20,3 +20,19 @@ flowchart LR
 - Which DNS resolvers and internal zones are required?
 - What MTU/fragmentation risks exist?
 - What test destination and rollback are available?
+
+
+## Consolidated connectivity and traffic-path checks
+
+A tunnel reporting UP confirms only part of the control/connectivity state. Validate actual data-plane traffic, route selection, traffic selectors or steering scope, NAT, return path, DNS resolution, MTU/fragmentation and the destination's response. Branch connectivity and remote-user steering are separate design concerns. IPsec protects a network path; it does not authorize access to an application.
+
+```mermaid
+flowchart TD
+ A[User or branch traffic] --> B{Correct path selected?}
+ B -->|No| C[Check route, steering, PAC/client and bypass]
+ B -->|Yes| D{Tunnel or service path healthy?}
+ D -->|No| E[Check peer, IKE/IPsec, firewall and NAT]
+ D -->|Yes| F{Destination reachable?}
+ F -->|No| G[Check DNS, route, MTU, return path and listener]
+ F -->|Yes| H[Check policy decision and event evidence]
+```
