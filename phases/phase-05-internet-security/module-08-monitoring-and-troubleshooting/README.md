@@ -1,4 +1,4 @@
-# Module 5.8 — Internet Security Monitoring and Troubleshooting
+# Module 8 — Internet Security Monitoring and Troubleshooting
 
 
 ## The three-stage troubleshooting model
@@ -43,3 +43,19 @@ Test-NetConnection example.com -Port 443
 ```
 
 These commands provide endpoint-side clues only. Pair them with Secure Access event evidence and network-side validation.
+
+
+## Internet security investigation flow
+```mermaid
+flowchart TD
+ A[User reports unexpected result] --> B[Record user, device, time, URL and activity]
+ B --> C{Traffic reaches service?}
+ C -->|No| D[Investigate steering and bypass]
+ C -->|Yes| E{Correct service and inspection applied?}
+ E -->|No| F[Review TLS, DNS, threat profile and policy scope]
+ E -->|Yes| G[Review matched rule and action]
+ G --> H[Correlate event, endpoint and destination evidence]
+ H --> I{Reproducible?}
+ I -->|No| J[Check intermittent path, cache and timing]
+ I -->|Yes| K[Document root cause and validated remediation]
+```
