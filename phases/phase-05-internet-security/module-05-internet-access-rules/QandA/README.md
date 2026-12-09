@@ -1,19 +1,14 @@
 # Module 5 — Internet Access Rules and Policy Evaluation — Knowledge Check
 
-1. What is the difference between a proxy, traffic steering and SWG?
-   - **Answer guidance:** A proxy forwards requests, steering directs traffic, and SWG applies security evaluation and enforcement.
-
-2. Why does a PAC file not prove that every Windows application is protected?
-   - **Answer guidance:** PAC primarily configures supported browser proxy behavior; other applications may use different paths.
-
-3. Why are DNS security and SWG complementary?
-   - **Answer guidance:** DNS security evaluates domain resolution; SWG can inspect steered web requests, URLs and content.
-
-4. Why does TLS inspection require endpoint certificate trust?
-   - **Answer guidance:** The endpoint must trust the certificate presented during the inspection/decryption process.
-
-5. What should be checked before changing an internet access rule?
-   - **Answer guidance:** Prove the traffic path, service scope, identity/destination match, policy action and event evidence.
-
-6. What is the difference between malware inspection and DLP?
-   - **Answer guidance:** Malware inspection looks for malicious content; DLP evaluates sensitive information and transfer authorization.
+1. **What information commonly determines an internet access rule match?**
+   - Depending on the rule type: identity/group, destination or category, traffic context, security profile and configured conditions.
+2. **Why should rules be scoped narrowly?**
+   - Narrow scope reduces unintended access, overblocking and policy interactions between departments or applications.
+3. **Does an event prove a request was blocked?**
+   - Not by itself. Check the event's action/verdict and corroborate with enforcement evidence and user-visible outcome.
+4. **What should you inspect when the wrong rule appears to apply?**
+   - User/group context, destination classification, rule enablement, exclusions, policy order and the actual matched-rule details.
+5. **Why test both allowed and denied cases?**
+   - Positive tests prove intended access works; negative tests prove unauthorized identities or destinations are actually denied.
+6. **What is a safe policy rollout?**
+   - Baseline requirements, monitor/tune where available, test representative identities and destinations, enforce gradually, and maintain an owned exception and rollback process.
