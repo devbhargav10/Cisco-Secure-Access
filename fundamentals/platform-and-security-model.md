@@ -1,6 +1,6 @@
 # Platform and security model
 
-Cisco Secure Access provides cloud-delivered security controls for users, devices, branches, internet destinations and supported private applications.
+Cisco Secure Access is a cloud-delivered Security Service Edge platform for users, devices, branches, internet destinations, SaaS applications and supported private resources. Depending on package, region and configuration, capabilities can include SWG, CASB, ZTNA, FWaaS, DNS security, threat/IPS controls, DLP, RBI, VPNaaS, AI Guardrails and observability. Not every feature is included in every package, and not every feature follows the same traffic path or enforcement model.
 
 Core principles:
 - SASE/SSE are service/architecture models, not single features.
