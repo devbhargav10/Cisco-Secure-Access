@@ -12,9 +12,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-LINK_RE = re.compile(r"!??\[[^\]]*\]\((?:<([^>]+)>|([^\s)]+))(?:\s+['\"][^)]*['\"])?\)")
+LINK_RE = re.compile(r"!?\\[[^\\]]*\\]\\((?:<([^>]+)>|([^\\s)]+))(?:\\s+['\\\"][^)]*['\\\"])?\\)")
 FENCE_RE = re.compile(r"^\s*```")
-MERMAID_RE = re.compile(r"^\s*```mermaid\s*$", re.IGNORECASE)
 BAD_MERMAID_RE = re.compile(r"^\s*flowchart\s+(?:TD|TB|BT|LR|RL)\\\s+")
 
 errors: list[str] = []
