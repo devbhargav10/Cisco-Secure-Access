@@ -1,4 +1,4 @@
-# Module 5.9 — Enterprise Deployment and Final Assessment
+# Module 9 — Enterprise Deployment and Assessment
 
 
 ## ABC Corp deployment design
