@@ -1,4 +1,4 @@
-# Module 5.3 — DNS Security
+# Module 3 — DNS Security
 
 
 ## DNS refresher
