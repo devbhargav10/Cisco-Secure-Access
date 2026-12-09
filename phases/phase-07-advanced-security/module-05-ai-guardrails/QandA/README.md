@@ -35,10 +35,20 @@
 11. Monitor records matching activity; Block enforces prevention.
 12. Check whether action is Monitor, whether rule is enabled, policy precedence, exceptions, enforcement evidence and event semantics.
 13. Response direction not selected, app response inspection unsupported, traffic bypass, decryption mismatch, rule scope or application recognition.
-14. AI Guardrails apply to supported AI app prompts/responses in the Secure Access DLP policy; AI Semantic Inspection covers supported MCP interactions; AI Defense is a broader AI security product.
-15. A malicious or compromised tool/server description or output attempts to manipulate an agent into unsafe behaviour.
+14. AI Guardrails are DLP-policy rules for supported AI application prompts/responses and uploaded files. AI Semantic Inspection is a separate Internet Access security-profile capability for supported MCP requests to public-internet MCP servers; it requires the traffic to traverse a supported Secure Access path with Decryption and AI Semantic Inspection enabled. AI Defense is a broader AI security product.
+15. Tool poisoning manipulates tool descriptions, metadata or outputs; tool shadowing registers an attacker-controlled tool with the same name as a legitimate tool. Other MCP risks include prompt injection and data exfiltration.
 16. Pilot with department-specific identity/destination scope; monitor first; validate synthetic positive/negative cases; tune; block only high-confidence violations; retain exceptions and rollback.
 17. Timestamp, identity/group, device, destination, direction, steering path, HTTPS inspection status, matched classification, rule/action, event ID and business impact.
 
 ## Completion record
 The learner confirmed completion of the full Module 5 lesson on 8 December 2026. This is study completion, not proof of tenant configuration or live enforcement testing.
+
+
+## Current MCP Semantic Inspection boundaries
+- Cisco documents MCP **request** inspection for agents accessing publicly hosted MCP servers; do not assume response or private-server coverage.
+- Enable Decryption and AI Semantic Inspection in the Internet Access security profile and associate it with an Internet Access allow rule.
+- Ensure the MCP traffic reaches Secure Access over a supported VPN, SD-WAN, IPsec/CNHE or documented ZTA/web-forwarding path.
+- Current threat categories include Data Exfiltration, Prompt Injection, Tool Poisoning and Tool Shadowing.
+- Use Monitor > AI Semantic Inspection and Activity Search for inspected/blocked/allowed message evidence; current report summaries do not include a Monitored verdict state.
+
+See the AI Semantic Inspection Report and Security Profiles for Internet Access links in the module lesson and `SOURCES.md`.
