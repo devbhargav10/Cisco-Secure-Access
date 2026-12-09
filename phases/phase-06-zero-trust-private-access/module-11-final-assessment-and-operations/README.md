@@ -36,3 +36,21 @@ Disable/restrict the identity and revoke applicable sessions/tokens as immediate
 ## Completion criteria
 
 You can trace client-based and browser-based private access, explain Resource Connector and Connector Group roles, design least-privilege rules, distinguish branch IPsec from remote ZTA paths, and investigate identity, policy, connector, network and application failures.
+
+
+## Operational lifecycle diagram
+```mermaid
+flowchart TD
+ A[Approved access request] --> B[Verify identity and group source]
+ B --> C[Define private resource and connection method]
+ C --> D[Place and validate connector group]
+ D --> E[Create least-privilege private access rule]
+ E --> F[Positive and negative access tests]
+ F --> G[Monitor events and connector health]
+ G --> H[Periodic access review]
+ H --> I{Mover or leaver event?}
+ I -->|Mover| J[Remove old role access, add approved new access, retest]
+ I -->|Leaver| K[Disable identity, revoke sessions, restrict access, verify]
+ J --> G
+ K --> L[Complete deprovisioning and evidence]
+```
