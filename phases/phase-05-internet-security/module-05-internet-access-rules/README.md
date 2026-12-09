@@ -1,4 +1,4 @@
-# Module 5.5 — Internet Access Rules and Policy Evaluation
+# Module 5 — Internet Access Rules and Policy Evaluation
 
 
 ## Why centralized internet rules are needed
@@ -39,3 +39,20 @@ Do not assume every Secure Access policy type uses one universal top-to-bottom e
 ## Design exercise
 
 Write a rule matrix for HR, Finance and IT. Include explicit default behavior, approved exceptions, test cases and the event evidence that will prove each decision.
+
+
+## Policy troubleshooting decision flow
+```mermaid
+flowchart TD
+ A[Unexpected web access result] --> B{Traffic reaches Secure Access?}
+ B -->|No| C[Check PAC, client, tunnel, route and bypass]
+ B -->|Yes| D[Identify user, device, destination and activity]
+ D --> E[Find matching rule and precedence]
+ E --> F{Configured action?}
+ F -->|Allow| G[Confirm expected allow and inspection profile]
+ F -->|Block| H[Confirm block page and event]
+ F -->|Monitor| I[Explain detection without prevention]
+ G --> J[Correlate logs and destination response]
+ H --> J
+ I --> J
+```
