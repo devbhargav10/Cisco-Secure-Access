@@ -1,19 +1,14 @@
-# Module 4 — TLS/SSL Inspection — Knowledge Check
+# Module 4 — TLS Inspection — Knowledge Check
 
-1. What is the difference between a proxy, traffic steering and SWG?
-   - **Answer guidance:** A proxy forwards requests, steering directs traffic, and SWG applies security evaluation and enforcement.
-
-2. Why does a PAC file not prove that every Windows application is protected?
-   - **Answer guidance:** PAC primarily configures supported browser proxy behavior; other applications may use different paths.
-
-3. Why are DNS security and SWG complementary?
-   - **Answer guidance:** DNS security evaluates domain resolution; SWG can inspect steered web requests, URLs and content.
-
-4. Why does TLS inspection require endpoint certificate trust?
-   - **Answer guidance:** The endpoint must trust the certificate presented during the inspection/decryption process.
-
-5. What should be checked before changing an internet access rule?
-   - **Answer guidance:** Prove the traffic path, service scope, identity/destination match, policy action and event evidence.
-
-6. What is the difference between malware inspection and DLP?
-   - **Answer guidance:** Malware inspection looks for malicious content; DLP evaluates sensitive information and transfer authorization.
+1. **Why is TLS inspection used?**
+   - HTTPS encrypts application content. Authorized inspection can decrypt eligible traffic so security controls can evaluate its content.
+2. **What must an endpoint trust for TLS inspection?**
+   - The organization-approved inspection CA certificate chain must be trusted by the relevant client/application.
+3. **Why can certificate pinning break inspection?**
+   - A pinned application expects a specific certificate/key and may reject the certificate presented by an inspection proxy.
+4. **Does installing the inspection certificate guarantee all HTTPS traffic is inspected?**
+   - No. Policy scope, identity, destination exclusions, protocol support, application compatibility and traffic steering still determine coverage.
+5. **How is TLS decryption different from decrypting a password-protected ZIP?**
+   - TLS decryption exposes the transport payload; file-level encryption protects the file contents independently and may remain opaque.
+6. **What evidence helps diagnose a TLS failure?**
+   - Client certificate trust, hostname/chain errors, policy/decryption scope, destination exception, application behavior and Secure Access events.
