@@ -1,7 +1,8 @@
 # Traffic Steering Troubleshooting
 
 ```mermaid
-flowchart TD\ Missing[No expected inspection event] --> Client[Client or proxy steering configuration]
+flowchart TD
+ Missing[No expected inspection event] --> Client[Client or proxy steering configuration]
  Client --> DNS[DNS resolution and destination]
  DNS --> Bypass[Split tunnel/bypass/exclusions]
  Bypass --> Path[Confirm actual route/path]
