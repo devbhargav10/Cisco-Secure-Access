@@ -1,7 +1,8 @@
 # Authentication Troubleshooting
 
 ```mermaid
-flowchart TD\ Login[Login fails] --> Redirect[Check redirect and endpoint URLs]
+flowchart TD
+ Login[Login fails] --> Redirect[Check redirect and endpoint URLs]
  Redirect --> Trust[Issuer, certificate and trust]
  Trust --> Claims[Claims/attributes and user mapping]
  Claims --> IdP[IdP sign-in/MFA policy]
