@@ -6,8 +6,9 @@ ABC Corp is a fictional learning scenario used to test architecture and troubles
 - Approximately 300 employees.
 - Delhi and Mumbai branch offices.
 - Approximately 100 remote Windows users.
-- Active Directory is the directory/group source in the learning model.
-- Microsoft Entra ID is the configured federated identity provider in the example.
+- Active Directory is the authoritative directory/group source in the learning model.
+- Microsoft Entra ID is the configured federated identity provider; it may also be the SCIM provisioning source if that integration is configured.
+- The illustrative hybrid path is AD directory synchronization to Entra ID, followed by Entra federation and (where configured) SCIM provisioning to Secure Access. Confirm the actual source-of-truth and provisioning chain in the tenant.
 - HR Portal: `10.10.10.50:443`.
 - HR group receives HR Portal access; Finance is denied by default.
 - IT access is explicit and approved; contractor access is temporary and narrowly scoped.
