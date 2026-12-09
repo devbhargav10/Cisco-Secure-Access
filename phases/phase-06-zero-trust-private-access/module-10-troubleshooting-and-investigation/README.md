@@ -33,3 +33,23 @@ Use evidence to decide which layer to investigate. This is not a rigid order tha
 Correlate user and device identity, requested resource, connection method, policy result, connector status, DNS and routing tests, firewall evidence, server listener state and application response.
 
 A healthy connector does not prove that the target application is healthy.
+
+
+## Browser-based ZTA event correlation (current operational note)
+For browser-based ZTA, Cisco's Events report distinguishes authorization records (**ZTA Clientless**) from TCP connection lifecycle records (**ZTA Clientless Flow**). Related records share an Event ID. One application session can use several TCP connections, each with its own establishment/termination records. A connection termination timestamp is not necessarily the user's application logout time. Use the documented current log format (version 10 or later for the cited flow fields) and correlate Event IDs rather than adding connection durations together.
+
+```mermaid
+sequenceDiagram
+ participant U as Browser user
+ participant SA as Secure Access
+ participant APP as Private application
+ participant LOG as Events report
+ U->>SA: Request clientless private resource
+ SA->>SA: Authorize identity and resource
+ SA-->>LOG: ZTA Clientless authorization record
+ SA->>APP: Establish one or more TCP connections
+ APP-->>SA: Application traffic
+ SA-->>LOG: ZTA Clientless Flow Connected / Disconnected records
+ Note over LOG: Correlate related records by Event ID
+ Note over U,APP: TCP termination is not necessarily application logout
+```
