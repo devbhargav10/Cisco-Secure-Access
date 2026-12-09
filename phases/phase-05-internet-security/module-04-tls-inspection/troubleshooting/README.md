@@ -1,4 +1,4 @@
-# Module 5.4 — TLS/SSL Inspection — Troubleshooting
+# Module 4 — TLS/SSL Inspection — Troubleshooting
 
 ## Investigation sequence
 
