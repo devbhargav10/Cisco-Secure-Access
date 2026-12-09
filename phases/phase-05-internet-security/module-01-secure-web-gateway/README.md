@@ -46,3 +46,22 @@ Plan internet protection for Delhi and Mumbai branches plus remote Windows users
 ## Engineering takeaway
 
 Do not begin by editing a rule when a user reports that a website is not blocked. First prove that the relevant traffic reaches the enforcement point.
+
+
+## Consolidated SWG policy and inspection model
+
+SWG is the policy and security enforcement service; proxying and traffic steering are delivery mechanisms. After steering, determine whether TLS inspection applies to the user, destination, protocol and policy. If traffic is not decrypted, only metadata or other available controls may apply. Certificate trust, certificate pinning, privacy exclusions, unsupported protocols and bypasses can affect inspection coverage. DNS security can make a domain-level decision without inspecting the content of an HTTPS session.
+
+```mermaid
+flowchart TD
+ U[Endpoint or branch] --> ST[Configured steering]
+ ST --> SWG[Secure Web Gateway]
+ SWG --> TLS{TLS inspection applicable and trusted?}
+ TLS -->|Yes| CONTENT[Inspect eligible decrypted content]
+ TLS -->|No| META[Use available metadata and controls]
+ CONTENT --> RULE[Evaluate applicable policy]
+ META --> RULE
+ RULE -->|Allow| WEB[Destination]
+ RULE -->|Block| DENY[Block and event]
+ RULE --> LOG[Record evidence]
+```
