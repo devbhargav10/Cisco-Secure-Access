@@ -1,4 +1,4 @@
-# Module 5.2 — Traffic Steering and PAC Files — Troubleshooting
+# Module 2 — Traffic Steering and PAC Files — Troubleshooting
 
 ## Investigation sequence
 
