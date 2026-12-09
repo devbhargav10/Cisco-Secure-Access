@@ -1,19 +1,14 @@
 # Module 8 — Internet Security Monitoring and Troubleshooting — Knowledge Check
 
-1. What is the difference between a proxy, traffic steering and SWG?
-   - **Answer guidance:** A proxy forwards requests, steering directs traffic, and SWG applies security evaluation and enforcement.
-
-2. Why does a PAC file not prove that every Windows application is protected?
-   - **Answer guidance:** PAC primarily configures supported browser proxy behavior; other applications may use different paths.
-
-3. Why are DNS security and SWG complementary?
-   - **Answer guidance:** DNS security evaluates domain resolution; SWG can inspect steered web requests, URLs and content.
-
-4. Why does TLS inspection require endpoint certificate trust?
-   - **Answer guidance:** The endpoint must trust the certificate presented during the inspection/decryption process.
-
-5. What should be checked before changing an internet access rule?
-   - **Answer guidance:** Prove the traffic path, service scope, identity/destination match, policy action and event evidence.
-
-6. What is the difference between malware inspection and DLP?
-   - **Answer guidance:** Malware inspection looks for malicious content; DLP evaluates sensitive information and transfer authorization.
+1. **What are the three main stages of web-security troubleshooting?**
+   - Prove the traffic path, verify inspection/policy enforcement, then correlate event and endpoint evidence.
+2. **Which fields help correlate an unexpected web event?**
+   - Timestamp, user/group, device/source, destination/URL, protocol, action, matched rule/profile and event identifier.
+3. **Why is a policy event not enough to prove a user saw a block page?**
+   - Event generation and user-visible enforcement are separate observations; verify action and client outcome.
+4. **A user reports intermittent access. What should be compared?**
+   - Successful and failed timestamps, source networks, DNS answers, steering method, policy matches, TLS state and service health.
+5. **Why should endpoint commands be paired with service-side evidence?**
+   - Local DNS/proxy/connectivity tests reveal endpoint state but do not prove the request reached Secure Access or which rule handled it.
+6. **What makes a useful incident record?**
+   - Reproduction steps, timestamps, identity, traffic path, policy result, event IDs, network evidence, root cause, remediation and retest.
