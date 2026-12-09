@@ -11,7 +11,9 @@ Exact values are deliberately left open until discovered and approved.
 | Remote users | Supported client/remote steering | Client deployment, posture, split-tunnel behaviour |
 
 ## Identity and policy
-- Directory: Active Directory (learning assumption).
+- Directory source: Active Directory (learning assumption); document the authoritative user/group source.
+- Identity provider: Microsoft Entra ID (illustrative federation provider).
+- Provisioning: identify the configured SCIM source and attribute/group mapping; if Entra is the SCIM provider, validate AD-to-Entra directory synchronization separately.
 - Example groups: HR, Finance, General Employees, IT Administrators.
 - HR portal: allow HR group only; do not grant broad internal-network access.
 - Validate group sync, overlapping memberships, policy scope and precedence.
