@@ -1,5 +1,7 @@
 # Phase 6 — Zero Trust and Private Access
 
+**Status: Learning completed (Phase 6 passed).** This records study completion, not live tenant verification.
+
 ## Purpose
 
 Understand how employees access private applications from branches and remote locations without automatically receiving broad access to the corporate network. Learn how identity, private resources, Resource Connectors, access rules, endpoint posture and application reachability work together.
