@@ -35,3 +35,27 @@ These are examples of diagnostic commands. Run them only from an approved system
 - TLS error: inspect hostname, certificate chain, trust and application configuration.
 
 A missing SYN-ACK alone does not identify which device dropped the packet. Correlate client, connector, firewall and server-side evidence.
+
+
+## End-to-end private path
+```mermaid
+sequenceDiagram
+ participant U as User / Secure Client
+ participant SA as Secure Access
+ participant RC as Assigned Resource Connector
+ participant DNS as Internal DNS
+ participant FW as Internal Firewall / Router
+ participant APP as Private HR Portal
+ U->>SA: Request configured private resource
+ SA->>SA: Evaluate identity, posture and access rule
+ alt Policy denies
+  SA-->>U: Deny and log
+ else Policy allows
+  SA->>RC: Forward permitted private flow
+  RC->>DNS: Resolve FQDN if required
+  DNS-->>RC: Destination address
+  RC->>FW: Connect to target protocol/port
+  FW->>APP: Forward permitted connection
+  APP-->>U: Application response via established path
+ end
+```
