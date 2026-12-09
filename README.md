@@ -6,6 +6,7 @@ A structured learning and engineering portfolio for Cisco Secure Access. This re
 
 ## Start here
 - [Course roadmap](COURSE-ROADMAP.md)
+- [All course phases](phases/README.md)
 - [Depth map](DEPTH-MAP.md)
 - [Learning progress](LEARNING-PROGRESS.md)
 - [Fundamentals](fundamentals/README.md)
