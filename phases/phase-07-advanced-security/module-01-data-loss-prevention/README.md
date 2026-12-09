@@ -57,49 +57,41 @@ A personal mobile may use a direct ISP path and bypass corporate inspection even
 
 SWG governs eligible web traffic; CASB provides cloud-app visibility/control; DLP protects sensitive content; malware protection evaluates maliciousness.
 
+## Current Cisco product scope and operational limits
+
+Cisco's current DLP policy documentation describes several distinct workflows; do not describe DLP as a single inline proxy feature:
+
+- **Real Time DLP:** rules for eligible web-proxy traffic and supported file transfers to external devices (for example USB/Bluetooth storage, network shares and local/network printers).
+- **SaaS API DLP:** scans supported content in authorized cloud applications; API permissions, vendor rate limits, supported file types and remediation capabilities determine coverage.
+- **AI Guardrails:** inspects supported prompt/response interactions with supported AI applications under the DLP policy.
+- **Email DLP:** enhances outgoing-email protection in conjunction with Cisco Secure Email Threat Defense.
+- **Discovery Scans:** identify existing files in supported cloud applications that match selected classifications; this is different from inline enforcement.
+
+**Limits documented in Cisco Help (check again before production use):** plain-text scanning up to 50 MB; archives and embedded files can be extracted up to 100 files nested up to 10 levels; documented SaaS API rate limits are vendor-SLA dependent (typically up to 10 requests/second for Microsoft 365 and 20 requests/second for Google Drive); Discovery Scan guidance describes up to 36,000 files/hour and 864,000 files/day at an average 1 MB file size. Discovery and incremental scans share rate limits. Cisco advises waiting approximately 24 hours after tenant authorization before initiating a Discovery Scan so user enumeration can complete. These are documented service limits, not throughput guarantees for every tenant or file mix.
+
+Real Time DLP also supports scanning outbound traffic isolated by Remote Browser Isolation. For supported streamed AI responses, a DLP BLOCK verdict can terminate the SWG stream and redirect the user, but Cisco warns that this does **not** guarantee every part of the streamed response was withheld. Treat this as a residual-exposure limitation in risk assessment and testing.
+
+### Updated rule-evaluation model
+
+```mermaid
+flowchart TD
+ A[Identify DLP use case] --> B{Where is the data?}
+ B -->|Web / supported external transfer| C[Real Time DLP]
+ B -->|Stored in connected SaaS| D[SaaS API DLP / Discovery]
+ B -->|AI prompt or response| E[AI Guardrails]
+ B -->|Outgoing email| F[Email DLP with Secure Email Threat Defense]
+ C --> G[Check traffic path, supported activity and HTTPS inspection]
+ D --> H[Check tenant authorization, API scopes, rate limits and scan coverage]
+ E --> I[Check supported app, direction, HTTPS and file criteria]
+ F --> J[Check mail integration and supported workflow]
+ G --> K[Evaluate classification, rule and action]
+ H --> K
+ I --> K
+ J --> K
+ K --> L[Verify event, enforcement or remediation outcome]
+```
+
 ## Sources
-Cisco Secure Access Help Center — DLP overview, policy management, Real Time DLP rules, SaaS API DLP/rules: https://docs.sse.cisco.com/  
-Cisco DevNet — DLP Rule Events API: https://developer.cisco.com/  
-Lesson research consulted Cisco pages updated around 23 Nov 2026. Portal links are used rather than unverified deep article URLs.
-
-## Architecture and rule-evaluation diagrams
-
-### Real-time and SaaS API DLP coverage
-```mermaid
-flowchart LR
- subgraph Inline[Inline / real-time DLP]
-  U[User activity] --> ST[Traffic steering]
-  ST --> TLS[Eligible HTTPS inspection]
-  TLS --> DET[Content identification and classification]
-  DET --> RULE[DLP rule: identity, app, activity]
-  RULE --> ACT{Action}
-  ACT -->|Allow / Monitor| DEST[Destination]
-  ACT -->|Warn / Block| ENF[Enforcement and event]
- end
- subgraph API[SaaS API DLP]
-  TEN[SaaS tenant] --> AUTH[Authorised API integration]
-  AUTH --> DISC[Discovery / supported content scan]
-  DISC --> CLASS[Classification and rule evaluation]
-  CLASS --> REM[Supported remediation and event]
- end
-```
-
-### DLP decision sequence
-```mermaid
-sequenceDiagram
- participant U as User
- participant P as Traffic path / SaaS API
- participant D as DLP engine
- participant R as Policy rule
- participant L as Logs
- U->>P: Upload, share or store content
- P->>D: Eligible content and context
- D->>D: Identify and classify content
- D->>R: Evaluate scope and conditions
- alt Monitor / Allow
-  R-->>P: Permit and/or record
- else Warn / Block
-  R-->>P: Enforce configured response
- end
- P->>L: Record event and outcome
-```
+- [Manage the Data Loss Prevention Policy — Cisco Secure Access Help](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/manage-data-protection-policies.html) — updated 7 December 2026; source for DLP rule families, coverage and limits.
+- [Cisco Secure Access documentation changes — 30 November 2026](https://www.cisco.com/c/en/us/td/docs/security/secure-access/changelog/cisco-secure-access-documentation-changes/g_november-2026/securitydocs-changes-2026-11-30.html) — source for recent DLP documentation changes.
+- [Cisco Secure Access Help Center](https://securitydocs.cisco.com/secure-access-sub-landing-page) — use for current feature-specific configuration pages.
