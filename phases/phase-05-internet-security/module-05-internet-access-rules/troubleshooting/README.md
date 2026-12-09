@@ -1,29 +1,29 @@
 # Module 5 — Internet Access Rules and Policy Evaluation — Troubleshooting
 
-## Investigation sequence
+## Unexpected allow
+- Confirm the actual user/group and destination classification in the event.
+- Check whether the expected rule is enabled and in scope.
+- Review rule order, broad matches, exclusions and default behavior for the tenant's current policy model.
+- Verify whether the event is Monitor/Allow or a true enforced block.
 
-1. Identify user, device, location, application and destination.
-2. Prove the relevant traffic reaches Secure Access using the configured steering method.
-3. Confirm the intended security service and inspection conditions apply.
-4. Check identity, destination, policy scope, action and exceptions.
-5. Review events and reports for the same timestamp and user.
-6. Reproduce with a controlled, approved test.
+## Unexpected block
+- Confirm the matched rule, action, identity and destination.
+- Check group membership, time/day conditions, category and profile.
+- Review exceptions, rule precedence and endpoint posture where used.
+- Reproduce with a known-good allowed identity and destination.
 
-## Evidence checklist
+## Decision tree
+```mermaid
+flowchart TD
+ A[Unexpected internet access result] --> B{Traffic reaches Secure Access?}
+ B -->|No| C[Investigate steering and bypass]
+ B -->|Yes| D[Identify user, device, destination and event]
+ D --> E[Find matched rule, profile and action]
+ E --> F{Action matches expected policy?}
+ F -->|No| G[Correct scope, order, exception or action]
+ F -->|Yes| H[Check enforcement result and client behavior]
+ G --> I[Retest allow and deny cases]
+ H --> I
+```
 
-- User/group and endpoint.
-- Branch tunnel, Secure Client or PAC state.
-- DNS resolver and result.
-- TLS inspection/certificate state where relevant.
-- Destination URL/domain and file type.
-- Matched policy, action and event.
-- Any bypass, exclusion or unsupported-content condition.
-
-## Do not assume
-
-- A tunnel being UP means all traffic uses it.
-- PAC steers every application.
-- DNS protection sees the full URL path.
-- HTTPS inspection works without trusted certificates.
-- A file from a permitted domain is safe.
-- A malware verdict and DLP decision answer the same question.
+Record the matched rule and event ID before changing policy. Do not infer policy behavior from rule names alone.
