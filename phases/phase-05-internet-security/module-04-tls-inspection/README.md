@@ -54,3 +54,24 @@ WinHTTP proxy settings and browser proxy/PAC settings are not necessarily identi
 - Document privacy and compliance requirements.
 - Monitor certificate expiry.
 - Establish a rollback plan.
+
+
+## TLS inspection lifecycle
+```mermaid
+sequenceDiagram
+ participant C as Client
+ participant P as Secure Access inspection proxy
+ participant D as Destination
+ C->>P: TLS connection request
+ P->>P: Match identity, destination and decryption policy
+ alt Inspection applies
+  P-->>C: Present certificate signed by trusted inspection CA
+  C->>P: Encrypted client-side session
+  P->>D: Establish destination-side TLS session
+  P->>P: Inspect eligible decrypted content
+ else Inspection excluded or unsupported
+  P->>D: Pass through according to configured behavior
+ end
+ D-->>P: Destination response
+ P-->>C: Return response over client session
+```
