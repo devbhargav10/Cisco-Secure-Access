@@ -97,6 +97,16 @@ flowchart TD
 - [Cisco Secure Access Help Center](https://securitydocs.cisco.com/secure-access-sub-landing-page) — use for current feature-specific configuration pages.
 
 
+## Identifier tuning, exclusions and reporting caveats
+
+- Cisco's built-in data identifiers can use pattern matching, Bloom filters, dictionaries with proximity terms and machine-learning identifiers for selected unstructured data categories. Built-in identifiers are added to a Data Classification, and the classification is then selected in a DLP rule.
+- A custom identifier can use terms and regular expressions, plus threshold/unique-threshold and proximity qualifiers. A higher threshold can reduce false positives by requiring more occurrences.
+- Cisco's Built-in Data Identifiers documentation (updated 23 November 2026) describes custom-identifier proximity within 20 terms; the DLP policy best-practices page also describes a 10-term example. Treat proximity distance as identifier/workflow-specific and check the current page/UI rather than assuming one universal value.
+- **Exclusions override inclusions** in a Real Time DLP rule. When the same destination is both included and excluded, the exclusion takes precedence.
+- Chunked/multipart uploads can prevent full-file inspection in some applications. The report's inspected-byte count may represent a chunk rather than the full original file; check the file-size rule semantics and proxy metadata.
+- For file-size-only rules with Monitor action, Cisco intentionally does not log uploads for certain MIME types; Block action logs uploads regardless of MIME type. Do not mistake this documented logging behavior for a missing DLP engine.
+- Machine-learning identifiers for unstructured content apply to supported DLP file types and do not apply to form data. Check the supported file/form type list and OCR settings for each workflow.
+
 ## Architecture diagrams
 
 ### Real-time, SaaS API, AI Guardrails and Email DLP coverage
