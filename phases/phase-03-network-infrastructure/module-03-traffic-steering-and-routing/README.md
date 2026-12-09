@@ -3,7 +3,8 @@
 Traffic steering determines which requests use Secure Access and which are direct, bypassed, or handled elsewhere. Learn the distinction between network routing, DNS decisions, client steering, proxy/PAC behavior and policy enforcement.
 
 ```mermaid
-flowchart TD\ Traffic[User/device traffic] --> Classification[Destination and traffic type]
+flowchart TD
+ Traffic[User/device traffic] --> Classification[Destination and traffic type]
  Classification --> Steering{Configured steering?}
  Steering -->|Yes| Secure[Secure Access service path]
  Steering -->|No / bypass| Direct[Direct or alternate path]
