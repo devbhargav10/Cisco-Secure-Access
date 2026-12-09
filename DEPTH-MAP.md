@@ -18,7 +18,7 @@ flowchart TD
 ```
 
 ## Directory responsibilities
-- `phases/`: the canonical, ordered course content. Do not move or rewrite phase material as part of this pack.
+- `phases/`: the canonical, ordered course content. Each phase has one descriptive kebab-case folder, a phase README, module READMEs and phase-level QandA/troubleshooting indexes. Module-specific QandA/troubleshooting belongs beside the relevant module.
 - `fundamentals/`: cross-cutting terminology and foundational mental models.
 - `architecture/`: reusable architecture patterns, diagrams, design assumptions and the ABC Corp worked example.
 - `course-material/`: consolidated study notes, checklists and reusable learning aids.
