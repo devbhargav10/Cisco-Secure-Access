@@ -1,4 +1,4 @@
-# Module 5.5 — Internet Access Rules and Policy Evaluation — Troubleshooting
+# Module 5 — Internet Access Rules and Policy Evaluation — Troubleshooting
 
 ## Investigation sequence
 
