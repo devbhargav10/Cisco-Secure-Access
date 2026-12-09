@@ -1,29 +1,24 @@
 # Module 4 — TLS/SSL Inspection — Troubleshooting
 
-## Investigation sequence
+## Symptom-to-check mapping
+- **Browser certificate warning:** verify inspection CA chain, endpoint trust store, hostname and certificate validity.
+- **One application fails only when decrypted:** investigate certificate pinning, mutual TLS, unsupported protocol or application compatibility.
+- **Traffic works but content controls do not trigger:** prove the connection is decrypted and the correct profile/rule applies.
+- **Some sites are not decrypted:** inspect policy exclusions, privacy exceptions, unsupported cipher/protocol and bypass.
+- **Performance or handshake failures:** compare affected and unaffected destinations, TLS versions, client behavior and service events.
 
-1. Identify user, device, location, application and destination.
-2. Prove the relevant traffic reaches Secure Access using the configured steering method.
-3. Confirm the intended security service and inspection conditions apply.
-4. Check identity, destination, policy scope, action and exceptions.
-5. Review events and reports for the same timestamp and user.
-6. Reproduce with a controlled, approved test.
+## Decision tree
+```mermaid
+flowchart TD
+ A[TLS inspection problem] --> B{Traffic reaches Secure Access?}
+ B -->|No| C[Fix steering first]
+ B -->|Yes| D{Decryption policy applies?}
+ D -->|No| E[Check identity, destination, rule and exclusions]
+ D -->|Yes| F{Client trusts inspection CA?}
+ F -->|No| G[Deploy and validate approved certificate chain]
+ F -->|Yes| H{Application compatible with inspection?}
+ H -->|No| I[Assess pinning, mTLS and supported exception]
+ H -->|Yes| J[Check decrypted transaction and security event]
+```
 
-## Evidence checklist
-
-- User/group and endpoint.
-- Branch tunnel, Secure Client or PAC state.
-- DNS resolver and result.
-- TLS inspection/certificate state where relevant.
-- Destination URL/domain and file type.
-- Matched policy, action and event.
-- Any bypass, exclusion or unsupported-content condition.
-
-## Do not assume
-
-- A tunnel being UP means all traffic uses it.
-- PAC steers every application.
-- DNS protection sees the full URL path.
-- HTTPS inspection works without trusted certificates.
-- A file from a permitted domain is safe.
-- A malware verdict and DLP decision answer the same question.
+Never disable inspection globally as the first response. Scope any exception narrowly, document its owner and expiry, and apply compensating controls.
