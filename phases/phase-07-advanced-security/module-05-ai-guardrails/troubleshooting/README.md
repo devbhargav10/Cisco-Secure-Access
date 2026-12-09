@@ -62,3 +62,15 @@ flowchart TD
 
 ## Safe validation
 Use synthetic PII-like values, harmless prompt-injection test strings and benign documents. Never test with real credentials, employee records, customer information or proprietary code in a public AI service.
+
+
+## MCP traffic is not visible in AI Semantic Inspection
+1. Confirm the activity is MCP traffic and identify the MCP server endpoint.
+2. Verify the MCP server is publicly hosted on the internet; current Cisco documentation describes this scope and request inspection, not universal private-server or response coverage.
+3. Prove the flow reaches Secure Access through a supported path (for example Remote Access VPN, SD-WAN, IPsec/CNHE or another documented ZTA/web-forwarding path).
+4. Check the applicable Internet Access security profile has Decryption and AI Semantic Inspection enabled.
+5. Confirm an Internet Access allow rule applies that profile to the traffic.
+6. Review Monitor > AI Semantic Inspection and Activity Search; correlate the MCP server URL, message type, verdict and event details.
+7. Do not expect a separate Monitored verdict in the current report; current summaries distinguish Allowed and Blocked messages.
+
+Threat categories to recognise: Data Exfiltration, Prompt Injection, Tool Poisoning and Tool Shadowing.
