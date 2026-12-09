@@ -101,3 +101,21 @@ A regex can find a candidate value; proximity adds context; fingerprinting compa
 ## Sources and verification
 Cisco Secure Access Help Center: https://docs.sse.cisco.com/  
 Cisco product-specific limits and supported formats must be rechecked against current documentation and the tenant's enabled features. General file-format, parsing, regex and sandbox concepts are vendor-neutral. Study completion does not imply tenant verification.
+
+
+## ABC Corp scenario
+ABC Corp employees exchange HR documents and archives. An employee uploads `employees.zip`, which contains nested documents. Do not trust the ZIP extension alone: identify the archive, inspect supported members, extract readable content, and evaluate the content with the relevant DLP and malware controls. If a member is encrypted, unsupported or exceeds inspection limits, record that limitation and apply the configured uninspectable-content handling policy. Do not describe an uninspected member as clean.
+
+### Detector and classification sequence
+```mermaid
+flowchart TD
+ A[File enters inspection path] --> B[Identify actual type and parse content]
+ B --> C[Regex / keyword detectors]
+ B --> D[Fingerprint comparison using indexed template]
+ C --> E[Proximity and context checks]
+ D --> F[Match evidence]
+ E --> F
+ F --> G[Identification]
+ G --> H[Classification]
+ H --> I[Policy scope and configured action]
+```
