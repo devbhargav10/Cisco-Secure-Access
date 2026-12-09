@@ -1,4 +1,4 @@
-# Module 5.4 — TLS/SSL Inspection
+# Module 4 — TLS Inspection
 
 
 ## Why TLS inspection matters
