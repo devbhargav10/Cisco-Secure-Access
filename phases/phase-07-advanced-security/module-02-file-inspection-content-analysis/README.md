@@ -76,6 +76,12 @@ For custom identifiers, Cisco documents:
 
 **Indexing-template caveat:** In these learning notes, *indexing template* means the reference structure used to prepare known sensitive source data for fingerprint/index comparison. Do not assume that this phrase is a current Secure Access UI control or that every tenant/package exposes the same fingerprint workflow; confirm the exact product feature before designing around it.
 
+### Custom identifier design limits and matching behavior
+
+Cisco's current Built-in Data Identifiers guide describes up to 100 terms and up to 10 regular-expression patterns in a custom identifier; each regex pattern must be 3–1,000 characters. It also documents threshold and unique-threshold controls. A default threshold of 1 means one qualifying occurrence can trigger; increasing it requires more occurrences and can reduce false positives.
+
+The same guide notes word-boundary behavior for custom identifiers: a match may not trigger when an alphanumeric character is directly adjacent to the matched value. Test realistic positive and negative samples, including punctuation, prefixes/suffixes and multilingual/OCR text where relevant.
+
 ### How the concepts fit together
 ```mermaid
 flowchart TD
