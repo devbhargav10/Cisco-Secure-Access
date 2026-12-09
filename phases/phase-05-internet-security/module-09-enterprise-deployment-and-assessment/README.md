@@ -44,3 +44,18 @@ This is a proposed learning design, not a verified tenant configuration.
 ## Completion criteria
 
 You should be able to explain SWG, PAC, Secure Client and tunnel steering; DNS security; TLS inspection and certificate trust; internet rule design; threat/file inspection; and the traffic-path → enforcement → evidence troubleshooting method.
+
+
+## Enterprise rollout lifecycle
+```mermaid
+flowchart LR
+ A[Requirements and traffic inventory] --> B[Design identity, steering and policy]
+ B --> C[Build pilot scope]
+ C --> D[Monitor and collect baseline]
+ D --> E[Tune false positives and exceptions]
+ E --> F[Negative and positive acceptance tests]
+ F --> G[Phased enforcement]
+ G --> H[Operational handover and periodic review]
+ H --> I[Measure coverage and improve]
+ I --> B
+```
