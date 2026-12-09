@@ -16,7 +16,7 @@ sequenceDiagram
  alt HR group and policy permits
   SA->>RC: Permitted private path
   RC->>APP: Connect to HR portal
-  APP-->>U: Application response
+  APP-->>RC: Application response\n  RC-->>SA: Return over established private path\n  SA-->>U: Return response
  else Not authorised
   SA-->>U: Deny access
  end
