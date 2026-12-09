@@ -27,7 +27,7 @@
 - Module 2: proximity, regex, indexing templates, identification versus classification; file signatures, parsing, archives, OCR and encryption boundaries.
 - Module 3: hash reputation, static and dynamic analysis, inline versus delayed verdicts, enforcement and troubleshooting.
 - Module 4: Secure Malware Analytics sandboxing, detonation reports, behavioural evidence, IOCs, verdict interpretation, integration concepts and investigation workflow.
-- Module 5: Security, Privacy and Safety guardrails; prompt/response inspection; prompt injection and jailbreaks; DLP classifications and uploaded-file controls; HTTPS prerequisite; identity/destination/direction scope; Monitor versus Block; notifications and reporting; AI Guardrails vs AI Defense and MCP/tool poisoning. Added Q&A, troubleshooting flowchart and Mermaid inspection architecture.
+- Module 5: Security, Privacy and Safety guardrails; prompt/response inspection; prompt injection and jailbreaks; DLP classifications and uploaded-file controls; HTTPS prerequisite; identity/destination/direction scope; Monitor versus Block; notifications and reporting; AI Guardrails vs AI Defense, MCP Semantic Inspection scope, tool poisoning and tool shadowing. Added Q&A, troubleshooting flowchart and Mermaid inspection architecture.
 
 ## Evidence status
 This file records learning status only. It does not assert that features have been configured or verified in a live tenant. Keep these evidence levels separate:
