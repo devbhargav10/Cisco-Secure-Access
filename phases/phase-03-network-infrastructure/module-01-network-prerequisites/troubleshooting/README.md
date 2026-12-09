@@ -1,7 +1,8 @@
 # Network Prerequisites Troubleshooting
 
 ```mermaid
-flowchart TD\ Failure[Network connection issue] --> Peer[Peer and WAN reachability]
+flowchart TD
+ Failure[Network connection issue] --> Peer[Peer and WAN reachability]
  Peer --> Firewall[Firewall/NAT rules]
  Firewall --> Tunnel[Tunnel negotiation/state]
  Tunnel --> Route[Routes and CIDRs]
