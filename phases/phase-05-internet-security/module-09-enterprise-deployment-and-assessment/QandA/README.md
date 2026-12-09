@@ -1,4 +1,4 @@
-# Module 5.9 — Enterprise Deployment and Final Assessment — Knowledge Check
+# Module 9 — Enterprise Deployment and Final Assessment — Knowledge Check
 
 1. What is the difference between a proxy, traffic steering and SWG?
    - **Answer guidance:** A proxy forwards requests, steering directs traffic, and SWG applies security evaluation and enforcement.
