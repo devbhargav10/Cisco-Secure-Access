@@ -95,3 +95,46 @@ flowchart TD
 - [Manage the Data Loss Prevention Policy — Cisco Secure Access Help](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/manage-data-protection-policies.html) — updated 7 December 2026; source for DLP rule families, coverage and limits.
 - [Cisco Secure Access documentation changes — 30 November 2026](https://www.cisco.com/c/en/us/td/docs/security/secure-access/changelog/cisco-secure-access-documentation-changes/g_november-2026/securitydocs-changes-2026-11-30.html) — source for recent DLP documentation changes.
 - [Cisco Secure Access Help Center](https://securitydocs.cisco.com/secure-access-sub-landing-page) — use for current feature-specific configuration pages.
+
+
+## Architecture diagrams
+
+### Real-time, SaaS API, AI Guardrails and Email DLP coverage
+```mermaid
+flowchart TD
+ A[Identify data-protection use case] --> B{Where is the activity?}
+ B -->|Eligible web or supported transfer| C[Real Time DLP]
+ B -->|Connected cloud tenant| D[SaaS API DLP / Discovery]
+ B -->|AI application prompt or response| E[AI Guardrails]
+ B -->|Outgoing email| F[Email DLP with Secure Email Threat Defense]
+ C --> G[Traffic path, identity and HTTPS prerequisites]
+ D --> H[OAuth/API authorization, scope and rate limits]
+ E --> I[Supported app, direction, identity and file criteria]
+ F --> J[Email integration and supported message/attachment coverage]
+ G --> K[Classification and rule evaluation]
+ H --> K
+ I --> K
+ J --> K
+ K --> L[Monitor / Block / supported remediation]
+ L --> M[Verify event and actual enforcement]
+```
+
+### DLP decision sequence
+```mermaid
+sequenceDiagram
+ participant U as User or cloud application
+ participant P as Proxy / supported API integration
+ participant D as DLP engine
+ participant R as DLP rule
+ participant E as Event/report
+ U->>P: Upload, share, store or submit content
+ P->>D: Send eligible content and context
+ D->>D: Identify and classify supported content
+ D->>R: Evaluate scope, criteria and action
+ alt Monitor
+  R-->>P: Record violation without block
+ else Block
+  R-->>P: Apply configured block where supported
+ end
+ P->>E: Record event and enforcement result
+```
