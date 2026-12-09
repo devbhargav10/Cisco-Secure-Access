@@ -1,4 +1,4 @@
-# Module 5.3 — DNS Security — Troubleshooting
+# Module 3 — DNS Security — Troubleshooting
 
 ## Investigation sequence
 
