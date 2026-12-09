@@ -1,29 +1,27 @@
 # Module 3 — DNS Security — Troubleshooting
 
 ## Investigation sequence
+1. Identify the endpoint resolver and actual DNS destination.
+2. Query the same FQDN from the affected endpoint and a known-good test point.
+3. Check split-DNS, VPN/client state, encrypted DNS and local resolver settings.
+4. Review domain classification, policy scope, exceptions and cache/TTL.
+5. Correlate DNS events with subsequent web/proxy events.
 
-1. Identify user, device, location, application and destination.
-2. Prove the relevant traffic reaches Secure Access using the configured steering method.
-3. Confirm the intended security service and inspection conditions apply.
-4. Check identity, destination, policy scope, action and exceptions.
-5. Review events and reports for the same timestamp and user.
-6. Reproduce with a controlled, approved test.
+## Decision tree
+```mermaid
+flowchart TD
+ A[Expected DNS block did not occur] --> B{Query reaches protected resolver?}
+ B -->|No| C[Check DHCP, local DNS, VPN, DoH/DoT and bypass]
+ B -->|Yes| D{Domain classified and policy applies?}
+ D -->|No| E[Check domain category, threat intel, policy and exceptions]
+ D -->|Yes| F{Cached answer or stale verdict?}
+ F -->|Yes| G[Check TTL, cache and resolver behavior]
+ F -->|No| H[Review DNS event and actual response]
+ H --> I[Correlate with web request and destination]
+```
 
-## Evidence checklist
-
-- User/group and endpoint.
-- Branch tunnel, Secure Client or PAC state.
-- DNS resolver and result.
-- TLS inspection/certificate state where relevant.
-- Destination URL/domain and file type.
-- Matched policy, action and event.
-- Any bypass, exclusion or unsupported-content condition.
-
-## Do not assume
-
-- A tunnel being UP means all traffic uses it.
-- PAC steers every application.
-- DNS protection sees the full URL path.
-- HTTPS inspection works without trusted certificates.
-- A file from a permitted domain is safe.
-- A malware verdict and DLP decision answer the same question.
+## Common pitfalls
+- DNS allow is not a verdict on the full HTTPS URL or downloaded file.
+- A DNS block can prevent resolution without producing an SWG content event.
+- Split DNS may intentionally resolve internal and external names differently.
+- Encrypted DNS or application-specific resolvers may use a path outside the expected resolver.
