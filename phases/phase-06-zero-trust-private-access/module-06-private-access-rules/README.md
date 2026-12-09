@@ -23,9 +23,7 @@ Avoid a broad rule such as “allow all authenticated employees to all private r
 
 ## Rule order
 
-A broad allow rule placed before a specific deny may match traffic before the deny is evaluated. Put narrow, high-priority restrictions before broader allow rules, and define safe default behavior.
-
-The course material notes that private destinations are blocked by default and rule order affects which rule handles traffic. Confirm current product semantics and rule behavior before implementation.
+Rule evaluation depends on the current Access Policy enforcement model. Private destinations are blocked by default until explicitly permitted. Rule order and broad matches matter, but do not assume generic firewall first-match semantics without checking the tenant's current ZTA policy model.
 
 ## Endpoint posture
 
@@ -36,7 +34,7 @@ A posture profile in a private access rule is a matching condition. If the devic
 ## Unexpected allow investigation
 
 - Is there a broad allow rule?
-- Is the intended deny rule below it?
+- Is the intended deny rule correctly scoped and prioritized for the tenant's enforcement model?
 - Is the correct group the source?
 - Is the correct resource the destination?
 - Is the rule enabled?
@@ -48,6 +46,24 @@ A posture profile in a private access rule is a matching condition. If the devic
 - Is group membership correct?
 - Does source and destination match?
 - Does the device meet the posture profile?
-- Is another rule matching first?
+- Which explicit rule or default-block behavior is recorded in the event?
 - Is the resource enabled for the requested connection method?
 - Is default behavior blocking unmatched traffic?
+
+
+## Current rule evaluation and default-block model
+Cisco's current Private Access Rules guidance says traffic to private destinations is blocked by default until an allow rule is configured. Cisco's ZTA documentation also describes a broad-match enforcement model for new ZTA customers: traffic steering/interception determines whether ZTA handles the request, then the Access Policy evaluates explicit rules, matching criteria and rule order. Do not assume a generic firewall first-match model applies identically to every tenant or policy generation. Inspect the matched rule, default-block reason and current tenant behavior.
+
+```mermaid
+flowchart TD
+ A[Request to private destination] --> B{Traffic steering intercepts it?}
+ B -->|No| C[Not handled by this ZTA path]
+ B -->|Yes| D[Access Policy evaluation]
+ D --> E{Explicit rule matches and permits?}
+ E -->|Yes| F[Permit scoped resource access]
+ E -->|No matching allow / explicit deny| G[Default block or configured deny]
+ F --> H[Application authentication and authorization]
+ G --> I[Record matched/default block evidence]
+```
+
+Rule order and broad matches still matter, but diagnose the effective rule evaluation in the tenant rather than assuming that a broad allow always wins solely because it appears earlier.
