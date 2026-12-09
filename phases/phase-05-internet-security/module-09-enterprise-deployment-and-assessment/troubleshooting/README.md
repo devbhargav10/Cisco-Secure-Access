@@ -1,29 +1,26 @@
 # Module 9 — Enterprise Deployment and Final Assessment — Troubleshooting
 
-## Investigation sequence
+## Deployment readiness review
+- Traffic inventory and steering coverage are documented for branches, remote users and roaming devices.
+- DNS, TLS inspection, proxy/PAC, identity and bypass dependencies have owners.
+- Policy has positive and negative test cases.
+- Monitoring, exception ownership and change approval are defined.
+- Rollback steps are tested and do not depend on the same failed path.
 
-1. Identify user, device, location, application and destination.
-2. Prove the relevant traffic reaches Secure Access using the configured steering method.
-3. Confirm the intended security service and inspection conditions apply.
-4. Check identity, destination, policy scope, action and exceptions.
-5. Review events and reports for the same timestamp and user.
-6. Reproduce with a controlled, approved test.
+## Decision tree
+```mermaid
+flowchart TD
+ A[Production rollout issue] --> B{Only one user or broad impact?}
+ B -->|One user| C[Compare identity, endpoint and assigned policy]
+ B -->|Broad impact| D[Check shared steering, DNS, TLS or service dependency]
+ C --> E[Reproduce with controlled test]
+ D --> E
+ E --> F{Root cause and rollback known?}
+ F -->|No| G[Pause expansion, collect evidence and escalate]
+ F -->|Yes| H[Apply scoped change under approval]
+ H --> I[Retest allow, deny and monitoring cases]
+ I --> J[Document outcome and update runbook]
+```
 
-## Evidence checklist
-
-- User/group and endpoint.
-- Branch tunnel, Secure Client or PAC state.
-- DNS resolver and result.
-- TLS inspection/certificate state where relevant.
-- Destination URL/domain and file type.
-- Matched policy, action and event.
-- Any bypass, exclusion or unsupported-content condition.
-
-## Do not assume
-
-- A tunnel being UP means all traffic uses it.
-- PAC steers every application.
-- DNS protection sees the full URL path.
-- HTTPS inspection works without trusted certificates.
-- A file from a permitted domain is safe.
-- A malware verdict and DLP decision answer the same question.
+## Incident handover
+Include impact, affected populations, first/last occurrence, changes made, evidence IDs, current workaround, rollback status, owner and next review time. Never label a proposed fix as verified until retested.
