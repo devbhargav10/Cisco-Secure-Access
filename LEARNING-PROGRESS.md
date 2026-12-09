@@ -4,8 +4,7 @@
 
 ## Overall status
 - Phases 1–6: completed learning coverage.
-- Phase 7: in progress — Modules 1–5 completed study.
-- Phase 7 Modules 1–5: completed study coverage.
+- Phase 7: in progress — Modules 1–5 completed study as of 8 December 2026.
 - Phase 7 Modules 6–8: not yet studied.
 - Phases 8–11: planned.
 
@@ -42,5 +41,10 @@ This file records learning status only. It does not assert that features have be
 Continue with Module 6 — Remote Browser Isolation. Maintain complete module-sized study notes, architecture and enterprise scenarios, knowledge checks, troubleshooting guidance and source references.
 
 
-## Canonical Phase 7 location
-All Phase 7 study material is maintained in `phases/phase-07-advanced-security/`, matching the established kebab-case convention used by the other phases. The uppercase `phases/Phase 7/` copy is being removed after unique Module 2 material was merged into the canonical file. Module Q&A and troubleshooting indexes link to module-level resources.
+## Repository quality review — 9 December 2026
+- Consolidated legacy duplicate Module 1 folders across Phases 1–6 into their canonical lessons; removed the redundant one-file folders after merging their unique notes.
+- Repaired malformed Mermaid declarations found in Phase 3 and Phase 4.
+- Standardized Phase 5 module titles to phase-local numbering and added missing traffic/policy/file/troubleshooting diagrams.
+- Expanded Phase 6 with Zero Trust request, connector path, branch/remote, policy, identity and event-correlation diagrams.
+- Updated product-specific references and DLP/AI Guardrails operational caveats against Cisco documentation current on 7 December 2026.
+- Study completion remains separate from practice and tenant verification.
