@@ -1,4 +1,4 @@
-# Module 5.7 — File Inspection and Data Protection — Knowledge Check
+# Module 7 — File Inspection and Data Protection — Knowledge Check
 
 1. What is the difference between a proxy, traffic steering and SWG?
    - **Answer guidance:** A proxy forwards requests, steering directs traffic, and SWG applies security evaluation and enforcement.
