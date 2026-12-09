@@ -29,7 +29,7 @@
 5. HTTPS encrypts application payloads. The service must inspect eligible traffic after authorised decryption.
 6. The identity and relevant traffic scope must be covered by an Access policy rule with HTTPS inspection enabled, as required by Cisco's rule guide.
 7. Secure → Policy → Data Loss Prevention Policy → Add Rule → AI Guardrails Rule.
-8. No. The documented workflow requires at least one criterion and treats Data Classifications and File Labels as alternative criteria in a single rule.
+8. Yes. A rule can combine Data Classifications with specific File Labels, or combine Data Classifications with the no-label condition. However, specific File Labels and the no-label condition are mutually exclusive. File Size and File Type are additional file filters. Check the current rule guide for the exact interaction of criteria.
 9. Microsoft Copilot is currently Prompt-only according to the 7 December 2026 rule documentation.
 10. Use supported file controls/classification or file-label criteria and verify file type is supported and extractable.
 11. Monitor records matching activity; Block enforces prevention.
