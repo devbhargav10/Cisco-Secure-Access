@@ -32,3 +32,7 @@ A structured learning and engineering portfolio for Cisco Secure Access. This re
 - **Proposed:** design recommendation not yet implemented or verified.
 
 Do not describe a feature as tenant-verified unless there is direct evidence.
+
+
+## Current study focus
+Phase 7 material follows the same kebab-case phase and module folder convention used across the repository: `phases/phase-07-advanced-security/`. Open its README for module status, Q&A and troubleshooting navigation.
