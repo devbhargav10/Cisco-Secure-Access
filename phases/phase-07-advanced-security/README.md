@@ -42,3 +42,13 @@ Modules 1–5 are completed for study only. This does not claim live tenant conf
 
 ## Next
 Continue with Module 6 — Remote Browser Isolation.
+
+
+## Module Q&A and troubleshooting
+- [Module 1 Q&A](module-01-data-loss-prevention/QandA/README.md)
+- [Module 2 Q&A](module-02-file-inspection-content-analysis/QandA/README.md)
+- [Module 2 troubleshooting](module-02-file-inspection-content-analysis/troubleshooting/README.md)
+- [Module 3 Q&A](module-03-cloud-malware-protection/QandA/README.md)
+- [Module 4 Q&A](module-04-secure-malware-analytics/QandA/README.md)
+- [Module 5 Q&A](module-05-ai-guardrails/QandA/README.md)
+- [Module 5 troubleshooting](module-05-ai-guardrails/troubleshooting/README.md)
