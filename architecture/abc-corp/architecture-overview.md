@@ -10,8 +10,10 @@ flowchart TB
   end
   DFW -- Site-to-site IPsec network tunnel --> SA[Cisco Secure Access]
   MFW -- Site-to-site IPsec network tunnel --> SA
-  AD[Active Directory groups] --> Provision[Provisioning / group sync]
-  Entra[Entra ID configured IdP] --> Federation[Federated authentication]
+  AD[Active Directory users and groups] --> DirSync[Directory synchronization]
+  DirSync --> Entra[Microsoft Entra ID]
+  Entra --> Provision[SCIM provisioning, if configured]
+  Entra --> Federation[Federated authentication]
   Provision --> SA
   Federation --> SA
   Remote[Remote Windows user] --> Client[Secure Client / Zero Trust Access]
