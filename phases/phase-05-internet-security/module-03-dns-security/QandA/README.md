@@ -1,4 +1,4 @@
-# Module 5.3 — DNS Security — Knowledge Check
+# Module 3 — DNS Security — Knowledge Check
 
 1. What is the difference between a proxy, traffic steering and SWG?
    - **Answer guidance:** A proxy forwards requests, steering directs traffic, and SWG applies security evaluation and enforcement.
