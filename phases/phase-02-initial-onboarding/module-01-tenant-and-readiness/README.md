@@ -25,3 +25,17 @@ Scenario facts: ~300 employees; Delhi and Mumbai branches; ~100 remote Windows u
 
 ## Deliverables
 Tenant readiness sheet, requirements matrix, network inventory, identity mapping, application inventory, open-questions list, test plan, change and rollback plan.
+
+
+## Consolidated onboarding administration checks
+
+Before onboarding, identify the tenant and organisation, administrator roles, least-privilege access, enabled subscriptions/features, identity ownership, network dependencies, change owner and rollback owner. Capture a baseline before making changes. Do not assume that a feature is licensed merely because it appears in generic documentation; verify the organisation's package and tenant entitlement.
+
+```mermaid
+flowchart TD
+ A[Confirm tenant and organisation] --> B[Validate admin roles and least privilege]
+ B --> C[Check package and feature entitlements]
+ C --> D[Inventory identity and network dependencies]
+ D --> E[Record baseline and approvals]
+ E --> F[Onboarding readiness sign-off]
+```
