@@ -1,5 +1,7 @@
 # Phase 5 — Internet Security
 
+**Status: Learning completed.** This records study completion, not live tenant verification.
+
 ## Purpose
 
 Understand how Cisco Secure Access protects users accessing public internet destinations. The phase focuses on the traffic path first, then inspection and policy enforcement, and finally evidence from events and reports.
