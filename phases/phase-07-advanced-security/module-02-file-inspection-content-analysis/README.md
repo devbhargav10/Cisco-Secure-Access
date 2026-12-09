@@ -61,6 +61,21 @@ These concepts help DLP recognise sensitive content; they are related but not in
 - **Identification:** detecting what a piece of content or file is, using one or more signals such as patterns, keywords, proximity, fingerprints or labels.
 - **Classification:** assigning the identified content to a meaningful sensitivity category, such as confidential, personal data, financial data or a configured business classification. Classification can then drive policy.
 
+### Cisco DLP identifier implementation notes
+
+Cisco's current **Built-in Data Identifiers** documentation describes pattern matching, Bloom filters, dictionaries with proximity terms and machine-learning identifiers for some unstructured sensitive-data categories. Built-in identifiers are incorporated into Data Classifications, which are then selected in DLP rules; they are not simply attached directly to a rule.
+
+For custom identifiers, Cisco documents:
+- Terms and regular-expression patterns as matching inputs.
+- Threshold and unique-threshold values to control how many occurrences are required.
+- Proximity keywords to add context and reduce false positives.
+- OCR-extracted text matching when OCR scanning is configured and the file/workflow is supported.
+- A built-in regular expression for a built-in identifier is not necessarily editable; custom identifiers are the place to define your own patterns.
+
+**Proximity-distance caveat:** Cisco's DLP policy best-practices page describes a 10-term proximity example, while the Built-in Data Identifiers page updated 23 November 2026 describes custom identifier proximity within 20 terms. Do not hardcode one universal distance for every identifier type. Follow the current documentation and the specific UI/workflow used by the tenant.
+
+**Indexing-template caveat:** In these learning notes, *indexing template* means the reference structure used to prepare known sensitive source data for fingerprint/index comparison. Do not assume that this phrase is a current Secure Access UI control or that every tenant/package exposes the same fingerprint workflow; confirm the exact product feature before designing around it.
+
 ### How the concepts fit together
 ```mermaid
 flowchart TD
@@ -119,3 +134,8 @@ flowchart TD
  G --> H[Classification]
  H --> I[Policy scope and configured action]
 ```
+
+
+## Sources and current Cisco terminology
+- [Built-in Data Identifiers](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/built-in-data-identifiers-intro/built-in_data_identifiers.html) — updated 23 November 2026; pattern matching, Bloom filters, dictionaries, ML identifiers, thresholds, proximity and custom regex behavior.
+- [Manage the Data Loss Prevention Policy](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/manage-data-protection-policies.html) — updated 7 December 2026; DLP policy structure, false-positive tuning and service limits.
