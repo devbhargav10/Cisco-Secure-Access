@@ -237,9 +237,28 @@ This is a logical design sequence. Actual service internals, supported applicati
 
 **Cisco AI Defense** is a broader AI security solution with capabilities that can include AI asset visibility, AI supply-chain risk management, model/application validation and runtime protection. Do not assume every AI Defense capability is included in a Secure Access AI Guardrails rule.
 
-**Model Context Protocol (MCP)** is used by AI clients/agents to communicate with tools and data sources. MCP introduces risks such as prompt injection, tool poisoning and tool misuse. Cisco's Secure Access design guide describes AI Semantic Inspection for supported MCP traffic; that is distinct from the AI Guardrails rule workflow.
+**Model Context Protocol (MCP)** is used by AI clients/agents to communicate with tools and data sources. Cisco Secure Access AI Semantic Inspection is a separate security-profile capability from AI Guardrails. It uses the MCP Semantic Inspection Proxy to analyze supported MCP messages between AI agents/clients and MCP servers.
 
-**Tool poisoning** means a malicious or compromised tool/server description or output attempts to manipulate an AI agent into unsafe actions. A user-prompt guardrail alone does not establish complete MCP tool-chain protection.
+Current Cisco Help (7 December 2026) describes these important boundaries:
+- It inspects **MCP requests** for agents accessing MCP servers hosted on the public internet; do not assume response inspection or private/on-premises MCP-server coverage.
+- MCP traffic must be visible to Secure Access through a supported path. Cisco documentation lists Remote Access VPN, SD-WAN and IPsec/CNHE tunnels; the current design guide also discusses supported ZTA internet steering and web-forwarding paths.
+- Enable **Decryption** and **AI Semantic Inspection** in the applicable Internet Access security profile, associate that profile with an Internet Access rule that allows the traffic, and ensure the relevant connection method sends MCP traffic through Secure Access.
+- The semantic inspection proxy works with Cisco Foundation AI to assign Allow or Block verdicts to MCP messages. The current report shows inspected, blocked and allowed message counts; an earlier “Monitored” state should not be assumed.
+- Cisco documents four threat categories: **Data Exfiltration, Prompt Injection, Tool Poisoning and Tool Shadowing**.
+
+**Tool poisoning** manipulates tool descriptions, metadata or outputs to induce an agent to perform unsafe actions. **Tool shadowing** registers a tool with the same name as a legitimate tool so the agent may call an attacker-controlled version. Prompt injection manipulates instructions; data exfiltration attempts to extract sensitive data. These are different attack patterns and should be investigated from the MCP message evidence.
+
+```mermaid
+flowchart LR
+ AGENT[AI agent / MCP client] --> PATH[Supported Secure Access traffic path]
+ PATH --> PROFILE[Internet Access security profile]
+ PROFILE --> DEC[Decryption and AI Semantic Inspection]
+ DEC -->|Allow| MCP[MCP server on public Internet]
+ DEC -->|Block| DENY[Block MCP message]
+ DEC --> REPORT[AI Semantic Inspection report and Activity Search]
+```
+
+AI Guardrails on supported AI application prompts/responses do not by themselves prove that MCP traffic is inspected. Validate the MCP protocol path and the separate AI Semantic Inspection profile.
 
 ```mermaid
 flowchart TD
@@ -329,6 +348,9 @@ Primary Cisco sources consulted:
 - [Manage the Data Loss Prevention Policy](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/manage-data-protection-policies.html) — updated 7 December 2026; includes the streamed-response enforcement caveat below.
 - [AI Guardrails Data Classifications](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/ai-guardrails-data-classification-intro/manage-ai-guardrail-classifications.html).
 - [Cisco Secure Access Design Guide](https://www.cisco.com/c/en/us/solutions/collateral/cisco-validated/security/csa-design-guide.html).
+- [AI Semantic Inspection Report](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/ai-related-reports-intro/get-started-with-mcp-semantic-agent.html) — updated 7 December 2026; current MCP scope, verdicts, threat categories and reporting.
+- [Security Profiles for Internet Access](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/security-profiles-intro/security_profiles_for_internet_access.html) — decryption and AI Semantic Inspection profile configuration.
+- [Activity Search Report](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/activity-reports-intro/activity-search-report.html) — MCP semantic-inspection event details.
 - [Security Insights Dashboard](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/dashboards-overview-intro/security-insights-dashboard.html).
 - [Cisco AI Defense Data Sheet](https://www.cisco.com/c/en/us/products/collateral/security/ai-defense/ai-defense-ds.html).
 
