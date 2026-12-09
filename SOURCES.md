@@ -1,5 +1,7 @@
 # Sources, Evidence and Citation Policy
 
+**Last reviewed:** 9 December 2026
+
 Use current Cisco documentation as the authority for product-specific behaviour. These links are starting points, not a substitute for checking current page content, feature availability, release notes, licensing and tenant configuration.
 
 ## Official Cisco Secure Access documentation
