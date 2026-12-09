@@ -28,3 +28,17 @@ Priya in HR requests the HR Portal. Rahul in Finance requests the same portal. B
 | Application authorization | What can you do after reaching the application? |
 
 A failure in any one layer can prevent successful access. Zero Trust does not eliminate the internal network or make the application disappear; it changes how users are permitted to reach it.
+
+
+## Zero Trust request model
+```mermaid
+flowchart TD
+ U[User and endpoint] --> ID[Authenticate identity]
+ ID --> CTX[Evaluate identity and device context]
+ CTX --> RES[Identify requested private resource]
+ RES --> POL[Evaluate explicit access policy]
+ POL -->|Permit| PATH[Establish scoped connectivity]
+ POL -->|Deny| DENY[Block and record reason]
+ PATH --> APP[Application authentication and authorization]
+ APP --> LOG[Correlate access and application evidence]
+```
