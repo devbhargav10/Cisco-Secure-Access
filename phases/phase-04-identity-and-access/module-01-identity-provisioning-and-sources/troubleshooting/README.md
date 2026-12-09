@@ -1,7 +1,8 @@
 # Provisioning Troubleshooting
 
 ```mermaid
-flowchart TD\ WrongGroup[Group/user incorrect in policy] --> Source[Confirm source of truth]
+flowchart TD
+ WrongGroup[Group/user incorrect in policy] --> Source[Confirm source of truth]
  Source --> Membership[Check directory membership]
  Membership --> Sync[Check sync status/freshness]
  Sync --> Attribute[Verify user attributes and group mapping]
