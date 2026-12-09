@@ -11,7 +11,8 @@ Authorization decides whether an authenticated identity may perform/access the r
 | Contractor | Temporary scoped access | Deny by default |
 
 ```mermaid
-flowchart TD\ Request[Access request] --> Identity[Authenticated identity]
+flowchart TD
+ Request[Access request] --> Identity[Authenticated identity]
  Identity --> Group[Provisioned group/context]
  Group --> Resource[Requested destination/resource]
  Resource --> Conditions[Applicable conditions]
