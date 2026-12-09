@@ -5,7 +5,7 @@ This index describes the learning journey. Detailed lesson material remains in `
 | Phase | Focus | Main engineering outcome |
 |---|---|---|
 | 1 | Foundations | Explain SSE/SASE, Secure Access and core security services |
-| 2 | Architecture | Identify tenant, identity, network, connector and policy components |
+| 2 | Initial onboarding and tenant readiness | Validate tenant, roles, entitlements, prerequisites, owners and onboarding sequence |
 | 3 | Network onboarding | Plan sites, IPsec, routing, DNS and traffic steering |
 | 4 | Identity and access | Explain federation, provisioning, groups, authentication and authorization |
 | 5 | Internet security | Understand SWG, DNS security, TLS inspection and threat controls |
