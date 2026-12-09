@@ -7,7 +7,7 @@
 1. [SASE, SSE and Zero Trust foundations](module-01-sase-sse-zero-trust/README.md)
 2. [Cisco Secure Access platform overview](module-02-cisco-secure-access-overview/README.md)
 
-The older `module-01-secure-access-foundations/` folder is retained as supplementary notes for now. The two modules above are the canonical learning sequence; use the SASE/SSE module for the foundational lesson and the platform overview for product components.
+The former `module-01-secure-access-foundations/` notes have been consolidated into the canonical SASE/SSE/Zero Trust module. The two modules above are the canonical learning sequence; use the first for foundational architecture and the second for product components.
 
 ## Learning outcomes
 
