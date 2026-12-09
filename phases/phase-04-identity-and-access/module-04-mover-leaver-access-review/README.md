@@ -16,7 +16,8 @@ This is an identity lifecycle control scenario. HR transfers an employee from HR
 Disable identity using the organization process, remove/deprovision access, address active sessions, app credentials and permissions, and verify denied access through relevant paths. Exact session invalidation behavior must be confirmed for each service/application.
 
 ```mermaid
-flowchart TD\ HRChange[Approved HR role change] --> Remove[Remove HR group]
+flowchart TD
+ HRChange[Approved HR role change] --> Remove[Remove HR group]
  Remove --> Add[Add Finance group]
  Add --> Sync[Confirm identity sync]
  Sync --> TestOld[Test HR Portal: expect deny]
