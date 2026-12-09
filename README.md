@@ -2,7 +2,7 @@
 
 A structured learning and engineering portfolio for Cisco Secure Access. This repository connects product concepts to traffic flows, identity and access decisions, enterprise architecture, validation and troubleshooting.
 
-> **Status (8 December 2026):** Phases 1–6 have completed learning coverage. Phase 7 is in progress; Modules 1–5 have completed study coverage. Modules 6–8 and Phases 8–11 remain to be studied. This is a learning record, not proof of production deployment.
+> **Status (9 December 2026):** Phases 1–6 have completed learning coverage. Phase 7 is in progress; Modules 1–5 have completed study coverage. Modules 6–8 and Phases 8–11 remain to be studied. This is a learning record, not proof of production deployment.
 
 ## Start here
 - [Course roadmap](COURSE-ROADMAP.md)
