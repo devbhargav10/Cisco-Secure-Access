@@ -1,4 +1,4 @@
-# Module 5.1 — Secure Web Gateway (SWG)
+# Module 1 — Secure Web Gateway (SWG)
 
 
 ## Why SWG exists
