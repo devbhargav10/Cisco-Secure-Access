@@ -1,29 +1,25 @@
 # Module 2 — Traffic Steering and PAC Files — Troubleshooting
 
-## Investigation sequence
+## Common symptoms
+- **Browser goes direct:** inspect the delivered PAC URL, PAC syntax, matching conditions and DIRECT return value.
+- **One application bypasses proxy:** confirm that application honors system proxy/PAC settings; inspect WinHTTP, app-specific proxy and routing.
+- **Internal sites fail:** validate internal-domain exceptions, DNS resolution and proxy reachability.
+- **Proxy unavailable:** inspect proxy host/port reachability and documented fail-open/fail-closed behavior.
+- **Only some users affected:** compare PAC assignment, user/device policy, network location and cached configuration.
 
-1. Identify user, device, location, application and destination.
-2. Prove the relevant traffic reaches Secure Access using the configured steering method.
-3. Confirm the intended security service and inspection conditions apply.
-4. Check identity, destination, policy scope, action and exceptions.
-5. Review events and reports for the same timestamp and user.
-6. Reproduce with a controlled, approved test.
+## Decision tree
+```mermaid
+flowchart TD
+ A[Traffic not following expected proxy path] --> B{Application uses PAC/system proxy?}
+ B -->|No| C[Inspect app-specific proxy or route]
+ B -->|Yes| D{Correct PAC delivered?}
+ D -->|No| E[Check assignment, URL, cache and configuration]
+ D -->|Yes| F{PAC returns PROXY for destination?}
+ F -->|No / DIRECT| G[Review match logic and bypass list]
+ F -->|Yes| H{Proxy reachable?}
+ H -->|No| I[Check DNS, route, firewall and proxy availability]
+ H -->|Yes| J[Correlate Secure Access event and matched policy]
+```
 
-## Evidence checklist
-
-- User/group and endpoint.
-- Branch tunnel, Secure Client or PAC state.
-- DNS resolver and result.
-- TLS inspection/certificate state where relevant.
-- Destination URL/domain and file type.
-- Matched policy, action and event.
-- Any bypass, exclusion or unsupported-content condition.
-
-## Do not assume
-
-- A tunnel being UP means all traffic uses it.
-- PAC steers every application.
-- DNS protection sees the full URL path.
-- HTTPS inspection works without trusted certificates.
-- A file from a permitted domain is safe.
-- A malware verdict and DLP decision answer the same question.
+## Test matrix
+Test internal FQDN, public HTTPS site, blocked test destination, proxy-unavailable condition and at least one non-browser application. Capture PAC result and actual egress for each.
