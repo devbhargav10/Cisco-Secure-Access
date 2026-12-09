@@ -1,4 +1,4 @@
-# Module 5.8 — Internet Security Monitoring and Troubleshooting — Troubleshooting
+# Module 8 — Internet Security Monitoring and Troubleshooting — Troubleshooting
 
 ## Investigation sequence
 
