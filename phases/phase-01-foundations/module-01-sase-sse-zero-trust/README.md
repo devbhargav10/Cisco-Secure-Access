@@ -39,3 +39,20 @@ ABC Corp wants branch users, remote employees and SaaS users to receive consiste
 
 ## Sources to verify
 Use Cisco Secure Access product documentation and Cisco's SASE/SSE terminology pages. Record the exact article URL, title, access date and whether a claim is product-specific or general industry terminology in `SOURCES.md`. This module is conceptual and does not assert tenant-specific behavior.
+
+
+## Consolidated engineering mental model
+
+The additional legacy notes are consolidated here: an access request depends on both the user's identity/context and the actual traffic path. A useful troubleshooting sequence is user/device → identity/context → traffic steering → policy decision → permitted destination or denial → event evidence. A configured SWG policy does not imply all internet traffic is inspected; only traffic that reaches the applicable enforcement path is in scope. Keep authentication, authorization, connectivity and application-side authorization separate.
+
+```mermaid
+flowchart TD
+ U[User and device] --> ID[Identity and context]
+ U --> PATH[Steered traffic path]
+ ID --> DEC[Policy decision]
+ PATH --> DEC
+ DEC -->|Permit| DEST[Internet or scoped private resource]
+ DEC -->|Deny| BLOCK[Block]
+ DEC --> LOG[Decision evidence]
+ DEST --> APP[Application-side authorization]
+```
