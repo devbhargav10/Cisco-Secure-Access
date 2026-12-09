@@ -1,7 +1,8 @@
 # Authorization Troubleshooting
 
 ```mermaid
-flowchart TD\ Denied[Unexpected deny or allow] --> Identity[Confirm authenticated user]
+flowchart TD
+ Denied[Unexpected deny or allow] --> Identity[Confirm authenticated user]
  Identity --> Group[Verify current groups and sync]
  Group --> Resource[Confirm requested resource/destination]
  Resource --> Rule[Inspect applicable rule/conditions]
