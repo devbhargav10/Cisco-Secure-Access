@@ -1,7 +1,8 @@
 # Mover/Leaver Troubleshooting
 
 ```mermaid
-flowchart TD\ AccessPersists[Transferred user still has old access] --> Group[Check old group membership]
+flowchart TD
+ AccessPersists[Transferred user still has old access] --> Group[Check old group membership]
  Group --> Sync[Check provisioning freshness]
  Sync --> Rule[Review policy scope and matched rule]
  Rule --> Session[Investigate existing session/token]
