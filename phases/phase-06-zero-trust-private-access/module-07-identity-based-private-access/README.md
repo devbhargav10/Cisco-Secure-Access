@@ -16,7 +16,7 @@ flowchart TD
   U --> P[Private access policy]
 ```
 
-This is an illustrative architecture. The actual authentication and provisioning design depends on the configured identity provider and provisioning method.
+This is an illustrative architecture. The actual authentication and provisioning design depends on the configured identity provider and SCIM source. Do not assume AD directly provisions Secure Access merely because AD is the upstream directory.
 
 ## Keep the operations separate
 
@@ -46,3 +46,19 @@ Do not change policy to compensate for incorrect identity data. One identity can
 | Leaver | Disable identity, remove access and revoke/terminate applicable sessions |
 
 For a leaver, do not rely only on waiting for SCIM. Apply immediate access containment and verify existing sessions and application access.
+
+
+## Identity source versus authentication and provisioning roles
+A common hybrid pattern is: on-premises AD remains the authoritative source for users/groups; directory synchronization publishes those objects to Entra ID; Entra ID acts as the federated IdP and, when configured, the SCIM provisioning provider to Secure Access. This is an example architecture, not a universal requirement. The actual SCIM source is the system configured to provision Secure Access and must be confirmed in the tenant.
+
+```mermaid
+flowchart LR
+ AD[On-prem AD: source users and groups] -->|Directory sync| ENTRA[Microsoft Entra ID]
+ ENTRA -->|SAML / OIDC federation| SA[Cisco Secure Access authentication]
+ ENTRA -->|SCIM provisioning, if configured| SAID[Secure Access user and group records]
+ SA --> POLICY[Authorization policy]
+ SAID --> POLICY
+ POLICY --> APP[Private application]
+```
+
+When membership is wrong, identify the first system where the value diverges: AD, directory sync, Entra group membership, SCIM mapping/provisioning, or Secure Access's stored identity context. A sync delay is one possibility; do not assume it is the cause without timestamps and group evidence.
