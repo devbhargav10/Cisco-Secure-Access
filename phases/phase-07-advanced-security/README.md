@@ -30,7 +30,7 @@
 - [Troubleshooting playbook](troubleshooting/README.md)
 
 ## Mermaid architecture coverage
-Completed modules include editable diagrams for DLP inspection and classification, file parsing and detector pipelines, cloud malware verdict lifecycle, sandbox detonation and behavioural investigation, and AI Guardrails prompt/response inspection. Diagrams are conceptual unless explicitly identified as tenant-verified.
+Completed modules include editable diagrams for DLP inspection and classification, file parsing and detector pipelines, cloud malware verdict lifecycle, sandbox detonation and behavioural investigation, AI Guardrails prompt/response inspection, and the separate MCP AI Semantic Inspection path. Module 5 explicitly distinguishes AI Guardrails, AI Semantic Inspection and Cisco AI Defense. Diagrams are conceptual unless explicitly identified as tenant-verified.
 
 ## Evidence discipline
 - **Studied:** lesson and knowledge checks completed.
