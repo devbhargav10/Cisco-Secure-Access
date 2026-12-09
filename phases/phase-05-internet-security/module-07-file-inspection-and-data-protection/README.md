@@ -1,4 +1,4 @@
-# Module 5.7 — File Inspection and Data Protection
+# Module 7 — File Inspection and Data Protection
 
 
 ## Why file inspection matters
@@ -33,3 +33,19 @@ Define how the organization handles unsupported, encrypted, oversized or otherwi
 - Review the relevant malware and DLP policies separately.
 - Check Monitor versus Block action.
 - Review the recorded event and enforcement result.
+
+
+## File and data-protection decision path
+```mermaid
+flowchart TD
+ A[Web or SaaS file activity] --> B{Traffic or API integration in scope?}
+ B -->|No| C[Fix steering or integration coverage]
+ B -->|Yes| D{Content is supported and readable?}
+ D -->|No| E[Check encryption, type, size, archive and parser limits]
+ D -->|Yes| F[File identification and content extraction]
+ F --> G{Sensitive data or malware signal?}
+ G -->|DLP match| H[Evaluate DLP rule and action]
+ G -->|Malware signal| I[Evaluate threat/malware policy]
+ H --> J[Verify event and enforcement]
+ I --> J
+```
