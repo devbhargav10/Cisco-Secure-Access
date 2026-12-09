@@ -43,3 +43,21 @@ Multiple connectors can be organized in a group to support resilience and capaci
 ## Deployment considerations
 
 Cisco documentation in the supplied material covers supported deployment options such as VMware, AWS, Azure and Docker, plus provisioning keys, connector image acquisition, group management, monitoring and upgrades. Confirm current support and sizing requirements before deployment.
+
+
+## Consolidated private-resource connectivity checks
+
+A private-resource definition must match the actual destination name/address, protocol and port. A connector group's health is not proof that the target application is reachable. For each assigned connector, verify DNS resolution, route, firewall permission, target listener, TLS/certificate behaviour and return path. Then separately verify identity/group context, private-access rule scope and application-side authorization. The connector is a connectivity component, not the identity provider or policy decision engine.
+
+```mermaid
+flowchart TD
+ U[Remote or branch user] --> ID[Identity and device context]
+ ID --> POL[Private access policy]
+ POL -->|Allowed| SA[Secure Access private path]
+ SA --> CG[Assigned connector group]
+ CG --> RC[Healthy connector with route]
+ RC --> APP[Private application]
+ APP --> AUTH[Application authorization]
+ POL -->|Denied| DENY[Access denied]
+ RC --> EVID[Connector and reachability evidence]
+```
