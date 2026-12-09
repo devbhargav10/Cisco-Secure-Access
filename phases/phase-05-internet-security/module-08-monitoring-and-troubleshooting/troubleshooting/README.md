@@ -1,29 +1,25 @@
 # Module 8 — Internet Security Monitoring and Troubleshooting — Troubleshooting
 
 ## Investigation sequence
+1. Set a narrow time range and identify user, device, source, destination and application.
+2. Search the relevant event/report type; do not expect every service to log identically.
+3. Compare action/verdict, matched rule, profile and event details.
+4. Correlate endpoint, DNS, proxy, tunnel and destination evidence.
+5. Record time zone, event ID and any reporting delay.
 
-1. Identify user, device, location, application and destination.
-2. Prove the relevant traffic reaches Secure Access using the configured steering method.
-3. Confirm the intended security service and inspection conditions apply.
-4. Check identity, destination, policy scope, action and exceptions.
-5. Review events and reports for the same timestamp and user.
-6. Reproduce with a controlled, approved test.
+## Decision tree
+```mermaid
+flowchart TD
+ A[Expected event missing or unclear] --> B[Confirm time range and time zone]
+ B --> C{Correct report and event type?}
+ C -->|No| D[Select relevant report and filters]
+ C -->|Yes| E{Traffic reached service?}
+ E -->|No| F[Investigate steering and bypass]
+ E -->|Yes| G[Review identity, destination, rule and action]
+ G --> H{Event indicates enforcement?}
+ H -->|No| I[Distinguish Monitor/Allow from Block]
+ H -->|Yes| J[Correlate client result and destination response]
+```
 
-## Evidence checklist
-
-- User/group and endpoint.
-- Branch tunnel, Secure Client or PAC state.
-- DNS resolver and result.
-- TLS inspection/certificate state where relevant.
-- Destination URL/domain and file type.
-- Matched policy, action and event.
-- Any bypass, exclusion or unsupported-content condition.
-
-## Do not assume
-
-- A tunnel being UP means all traffic uses it.
-- PAC steers every application.
-- DNS protection sees the full URL path.
-- HTTPS inspection works without trusted certificates.
-- A file from a permitted domain is safe.
-- A malware verdict and DLP decision answer the same question.
+## Evidence hygiene
+Keep the original event ID, timestamps, user/device identifiers, filters used, export time and relevant configuration snapshot. A dashboard aggregate is not a substitute for transaction-level evidence.
