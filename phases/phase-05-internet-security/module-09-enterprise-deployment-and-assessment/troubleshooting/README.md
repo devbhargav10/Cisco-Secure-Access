@@ -1,4 +1,4 @@
-# Module 5.9 — Enterprise Deployment and Final Assessment — Troubleshooting
+# Module 9 — Enterprise Deployment and Final Assessment — Troubleshooting
 
 ## Investigation sequence
 
