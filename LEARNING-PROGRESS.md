@@ -1,6 +1,6 @@
 # Learning Progress
 
-**Last updated:** 8 December 2026
+**Last updated:** 9 December 2026
 
 ## Overall status
 - Phases 1–6: completed learning coverage.
@@ -37,8 +37,10 @@ This file records learning status only. It does not assert that features have be
 - **Tenant-verified:** observed in an authorised Cisco Secure Access tenant with timestamped evidence.
 - **Proposed:** design recommendation not yet implemented or verified.
 
-## Repository structure correction
-Phase 7 materials are consolidated under `phases/phase-07-advanced-security/`, matching the established kebab-case phase folders used by Phases 1–6 and 8–11. The temporary `phases/Phase 7/` duplicate is being retired after content consolidation.
 
 ## Next learning objective
 Continue with Module 6 — Remote Browser Isolation. Maintain complete module-sized study notes, architecture and enterprise scenarios, knowledge checks, troubleshooting guidance and source references.
+
+
+## Canonical Phase 7 location
+All Phase 7 study material is maintained in `phases/phase-07-advanced-security/`, matching the established kebab-case convention used by the other phases. The uppercase `phases/Phase 7/` copy is being removed after unique Module 2 material was merged into the canonical file. Module Q&A and troubleshooting indexes link to module-level resources.
