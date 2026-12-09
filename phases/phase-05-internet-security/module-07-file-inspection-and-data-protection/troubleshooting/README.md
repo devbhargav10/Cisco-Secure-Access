@@ -1,4 +1,4 @@
-# Module 5.7 — File Inspection and Data Protection — Troubleshooting
+# Module 7 — File Inspection and Data Protection — Troubleshooting
 
 ## Investigation sequence
 
