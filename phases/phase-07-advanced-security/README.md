@@ -1,6 +1,6 @@
 # Phase 7 — Advanced Security
 
-**Status: In progress — Modules 1–5 completed study as of 8 December 2026.**
+**Status: Completed study — Modules 1–8 as of 10 December 2026.** Study completion is separate from lab practice and tenant verification.
 
 | Module | Topic | Status |
 |---|---|---|
@@ -9,11 +9,11 @@
 | 3 | Cloud Malware Protection | Completed study |
 | 4 | Cisco Secure Malware Analytics | Completed study |
 | 5 | AI Guardrails | Completed study |
-| 6 | Remote Browser Isolation | Not yet studied |
-| 7 | Endpoint Security Integration | Not yet studied |
-| 8 | Advanced Security Troubleshooting | Not yet studied |
+| 6 | Remote Browser Isolation | Completed study |
+| 7 | Endpoint Security Integration | Completed study |
+| 8 | Advanced Security Troubleshooting | Completed study |
 
-**Study progress: 5/8 modules (62.5%).** Lab practice and tenant verification are tracked separately.
+**Study progress: 8/8 modules (100%).** This is not a claim of lab completion, production deployment or tenant verification.
 
 ## Module material
 - [Module 1 — Data Loss Prevention](module-01-data-loss-prevention/README.md)
@@ -26,30 +26,22 @@
 - [Module 8 — Advanced Security Troubleshooting](module-08-advanced-security-troubleshooting/README.md)
 
 ## Phase resources
-- [Q&A index](QandA/README.md)
-- [Troubleshooting playbook](troubleshooting/README.md)
-
-## Mermaid architecture coverage
-Completed modules include editable diagrams for DLP inspection and classification, file parsing and detector pipelines, cloud malware verdict lifecycle, sandbox detonation and behavioural investigation, AI Guardrails prompt/response inspection, and the separate MCP AI Semantic Inspection path. Module 5 explicitly distinguishes AI Guardrails, AI Semantic Inspection and Cisco AI Defense. Diagrams are conceptual unless explicitly identified as tenant-verified.
+- [Phase Q&A](QandA/README.md)
+- [Phase troubleshooting playbook](troubleshooting/README.md)
+- [Module 1 Q&A](module-01-data-loss-prevention/QandA/README.md)
+- [Module 2 Q&A](module-02-file-inspection-content-analysis/QandA/README.md) · [Troubleshooting](module-02-file-inspection-content-analysis/troubleshooting/README.md)
+- [Module 3 Q&A](module-03-cloud-malware-protection/QandA/README.md) · [Troubleshooting](module-03-cloud-malware-protection/troubleshooting/README.md)
+- [Module 4 Q&A](module-04-secure-malware-analytics/QandA/README.md)
+- [Module 5 Q&A](module-05-ai-guardrails/QandA/README.md) · [Troubleshooting](module-05-ai-guardrails/troubleshooting/README.md)
+- [Module 8 Q&A](module-08-advanced-security-troubleshooting/QandA/README.md) · [Troubleshooting](module-08-advanced-security-troubleshooting/troubleshooting/README.md)
 
 ## Evidence discipline
 - **Studied:** lesson and knowledge checks completed.
 - **Practiced:** repeatable lab or exercise completed.
-- **Tenant-verified:** observed in an authorised tenant with timestamped evidence.
+- **Tenant-verified:** observed in an authorized tenant with timestamped evidence.
 - **Proposed:** design recommendation not implemented or verified.
 
-Modules 1–5 are completed for study only. This does not claim live tenant configuration or enforcement testing.
+Modules 1–8 are completed for study only. Keep practice and tenant verification separate.
 
 ## Next
-Continue with Module 6 — Remote Browser Isolation.
-
-
-## Module Q&A and troubleshooting
-- [Module 1 Q&A](module-01-data-loss-prevention/QandA/README.md)
-- [Module 2 Q&A](module-02-file-inspection-content-analysis/QandA/README.md)
-- [Module 2 troubleshooting](module-02-file-inspection-content-analysis/troubleshooting/README.md)
-- [Module 3 Q&A](module-03-cloud-malware-protection/QandA/README.md)
-- [Module 3 troubleshooting](module-03-cloud-malware-protection/troubleshooting/README.md)
-- [Module 4 Q&A](module-04-secure-malware-analytics/QandA/README.md)
-- [Module 5 Q&A](module-05-ai-guardrails/QandA/README.md)
-- [Module 5 troubleshooting](module-05-ai-guardrails/troubleshooting/README.md)
+Proceed to [Phase 8 — VPN and Remote Access](../phase-08-vpn-remote-access/README.md).
