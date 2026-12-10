@@ -1,7 +1,5 @@
 # Module 8 — Advanced Security Troubleshooting
 
-**Planned — not yet studied.**
+**Completed study — 10 December 2026.**
 
-Topics: inspection coverage, policy evaluation, event correlation, unsupported content, false positives/negatives, API and inline troubleshooting, staged remediation and incident evidence.
-
-Do not mark completed until the full lesson and knowledge checks are studied.
+The full lesson, cross-feature incident scenarios, decision tree, production checklist and knowledge checks are recorded in this module. Study completion does not imply lab completion or tenant verification.
