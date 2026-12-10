@@ -15,6 +15,7 @@ flowchart TD
   Phases --> Troubleshooting[Phase/module troubleshooting]
   Architecture --> Diagrams[Logical flows and design decisions]
   Case --> Validation[Validation plan and evidence]
+  Phases --> Integration[Cross-module integration guides]
 ```
 
 ## Directory responsibilities
@@ -23,12 +24,14 @@ flowchart TD
 - `architecture/`: reusable architecture patterns, diagrams, design assumptions and the ABC Corp worked example.
 - `course-material/`: consolidated study notes, checklists and reusable learning aids.
 - Root Markdown files: navigation, roadmap, glossary, evidence rules and progress summary.
+- Phase-level cross-module guides: relationships between controls, shared traffic/data paths, integrated scenarios and multi-control troubleshooting. These guides complement rather than replace module lessons.
 
 ## Suggested reading order
 1. `README.md`
 2. `COURSE-ROADMAP.md`
 3. `fundamentals/README.md`
 4. The relevant phase and module
-5. `architecture/README.md` and the ABC Corp case study
-6. `course-material/engineering-checklists.md`
-7. `SOURCES.md` before treating product-specific details as current implementation guidance
+5. Phase cross-module integration guide where available
+6. `architecture/README.md` and the ABC Corp case study
+7. `course-material/engineering-checklists.md`
+8. `SOURCES.md` before treating product-specific details as current implementation guidance

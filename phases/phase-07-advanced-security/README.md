@@ -25,6 +25,11 @@
 - [Module 7 — Endpoint Security Integration](module-07-endpoint-security-integration/README.md)
 - [Module 8 — Advanced Security Troubleshooting](module-08-advanced-security-troubleshooting/README.md)
 
+## Cross-module architecture and correlation
+- [Advanced Security — integrated architecture, control relationships and ABC Corp scenarios](cross-module-integration.md)
+
+This guide connects the modules into a single inspection and enforcement model. It explains which control answers which security question, where controls overlap, where they do not, and how to investigate a multi-control incident without assuming that one verdict proves another control ran.
+
 ## Phase resources
 - [Phase Q&A](QandA/README.md)
 - [Phase troubleshooting playbook](troubleshooting/README.md)
@@ -33,6 +38,8 @@
 - [Module 3 Q&A](module-03-cloud-malware-protection/QandA/README.md) · [Troubleshooting](module-03-cloud-malware-protection/troubleshooting/README.md)
 - [Module 4 Q&A](module-04-secure-malware-analytics/QandA/README.md)
 - [Module 5 Q&A](module-05-ai-guardrails/QandA/README.md) · [Troubleshooting](module-05-ai-guardrails/troubleshooting/README.md)
+- [Module 6 Q&A](module-06-remote-browser-isolation/QandA/README.md)
+- [Module 7 Q&A](module-07-endpoint-security-integration/QandA/README.md)
 - [Module 8 Q&A](module-08-advanced-security-troubleshooting/QandA/README.md) · [Troubleshooting](module-08-advanced-security-troubleshooting/troubleshooting/README.md)
 
 ## Evidence discipline
