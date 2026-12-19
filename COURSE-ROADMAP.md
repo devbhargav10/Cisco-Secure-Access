@@ -11,7 +11,7 @@ Detailed lesson material remains in `phases/`.
 | 5 | Internet security | Understand SWG, DNS security, TLS inspection and threat controls | Completed study |
 | 6 | Zero Trust and private access | Design identity-aware private application access | Completed study |
 | 7 | Advanced security | Study DLP, file inspection, malware protection, AI guardrails, RBI, endpoint integration and troubleshooting | Completed study |
-| 8 | VPN and remote access | Compare network-level remote access and application-scoped access | Planned |
+| 8 | VPN and remote access | Compare network-level remote access and application-scoped access | In progress — Module 1 lesson draft |
 | 9 | Monitoring and operations | Investigate events, reports, service health and incidents | Planned |
 | 10 | Integrations and automation | Explore APIs, identity integrations and repeatable operations | Planned |
 | 11 | Production engineering | Produce deployment patterns, validation, resilience and runbooks | Planned |
