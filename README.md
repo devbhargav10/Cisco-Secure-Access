@@ -2,7 +2,7 @@
 
 A structured learning and engineering portfolio connecting product concepts to traffic flows, identity and access decisions, enterprise architecture, validation and troubleshooting.
 
-> **Status (10 December 2026):** Phases 1–7 have completed learning coverage. Phase 7 Modules 1–8 are studied. Phases 8–11 remain to be studied. This is a learning record, not proof of production deployment or tenant verification.
+> **Status (19 December 2026):** Phases 1–7 have completed learning coverage. Phase 8 is in progress; Module 1 has an initial lesson, Q&A and troubleshooting playbook. This is a learning record, not proof of production deployment or tenant verification.
 
 ## Start here
 - [Course roadmap](COURSE-ROADMAP.md)
@@ -17,6 +17,7 @@ A structured learning and engineering portfolio connecting product concepts to t
 - [Engineering checklists](course-material/engineering-checklists.md)
 - [Consolidated session notes](course-material/learning-notes-from-session.md)
 - [Phase 7 — Advanced Security](phases/phase-07-advanced-security/README.md)
+- [Phase 8 — VPN and Remote Access](phases/phase-08-vpn-remote-access/README.md)
 
 ## Repository conventions
 - Use the established `phases/phase-XX-topic/` folder convention. Keep each phase's `QandA/` and `troubleshooting/` inside that phase folder. Module folders use descriptive kebab-case names.
