@@ -135,10 +135,11 @@ A VPN client pool is part of the routed architecture, not merely an administrati
 - Avoid overlap with customer LANs, cloud networks, other VPN pools and restricted ranges.
 - Ensure the customer network has a route back to the assigned VPN client pool.
 - Permit required traffic in both directions through firewalls.
-- Size pools for concurrent users, growth and regional failover.
+- Size endpoint client pools for concurrent users, growth and regional failover.
 - Consider geographically suitable alternate regions where resilience is required.
+- Keep the endpoint client IP pool distinct from the **System IP Pool**. Cisco documents the System IP Pool as the source range for control-plane traffic such as RADIUS; allow it to reach required on-premises services (for example, RADIUS, DNS and certificate-status services) as applicable.
 
-Cisco's current guidance recommends alternate regions and enough pool capacity for failover. A regional transition can reset active sessions. Treat failover as an event to test, not a theoretical checkbox. Do not copy example pool sizes; calculate capacity from concurrent sessions, reserved addresses, growth and failure scenarios.
+Cisco recommends configuring at least two nearby regions and planning enough endpoint pool capacity to accommodate failover. Its current guidance gives a practical baseline of roughly twice the normal per-region user capacity across the failover design (for example, 150 concurrent users per region means planning at least 300 addresses in the combined pool capacity). Treat this as Cisco's documented recommendation, not a universal sizing formula: validate the exact pool mapping, subnet limits, concurrent-session assumptions and regional behavior for the tenant. A regional transition can reset active sessions, so test failover rather than treating it as a checkbox.
 
 ### Why an NTG matters
 
