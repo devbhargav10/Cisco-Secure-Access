@@ -3,6 +3,8 @@
 A structured learning and engineering portfolio connecting product concepts to traffic flows, identity and access decisions, enterprise architecture, validation and troubleshooting.
 
 > **Status (10 December 2026):** Phases 1–7 have completed learning coverage. Phase 7 Modules 1–8 are studied. Phases 8–11 remain to be studied. This is a learning record, not proof of production deployment or tenant verification.
+>
+> **Next learning objective:** Begin [Phase 8 — VPN and Remote Access](phases/phase-08-vpn-remote-access/README.md).
 
 ## Start here
 - [Course roadmap](COURSE-ROADMAP.md)
