@@ -27,6 +27,7 @@
 
 ## Cross-module architecture and correlation
 - [Advanced Security — integrated architecture, control relationships and ABC Corp scenarios](cross-module-integration.md)
+- [Incident investigation checklist — correlate evidence, identify control coverage and troubleshoot missing verdicts](incident-investigation-checklist.md)
 
 This guide connects the modules into a single inspection and enforcement model. It explains which control answers which security question, where controls overlap, where they do not, and how to investigate a multi-control incident without assuming that one verdict proves another control ran.
 
