@@ -1,11 +1,12 @@
 # Learning Progress
 
-**Last updated:** 10 December 2026
+**Last updated:** 19 December 2026
 
 ## Overall status
 - Phases 1–6: completed learning coverage.
 - Phase 7: completed study — Modules 1–8 (100%).
-- Phases 8–11: planned / not yet completed.
+- Phase 8: in progress — Module 1 lesson draft, Q&A and troubleshooting playbook added.
+- Phases 9–11: planned / not yet studied.
 
 ## Phase 7 module tracker
 | Module | Topic | Status |
@@ -21,21 +22,26 @@
 
 **Phase 7 study progress: 8/8 modules (100%).** This measures study completion only, not lab practice or tenant verification.
 
+## Phase 8 module tracker
+| Module | Topic | Status |
+|---|---|---|
+| 1 | Remote Access VPN Architecture | In progress — initial lesson draft added |
+| 2 | VPN Profiles, Authentication and Client Deployment | Planned |
+| 3 | Traffic Steering, DNS and Split Tunneling | Planned |
+| 4 | VPNaaS Routing, NTGs and Private Resource Reachability | Planned |
+| 5 | User and Machine Tunnels | Planned |
+| 6 | Resilience, Regional Failover and Operations | Planned |
+
 ## Recent learning additions
-- Module 2: proximity, regex, indexing templates, identification versus classification; file signatures, parsing, archives, OCR and encryption boundaries.
-- Module 3: hash reputation, static/dynamic analysis, inline versus delayed verdicts, enforcement and troubleshooting.
-- Module 4: Secure Malware Analytics sandboxing, detonation reports, behavioral evidence, IOCs, verdict interpretation and investigation workflow.
-- Module 5: Security, Privacy and Safety guardrails; prompt/response inspection; prompt injection and jailbreaks; DLP classifications and uploaded-file controls; HTTPS prerequisite; identity/destination/direction scope; Monitor versus Block; AI Guardrails vs AI Defense; MCP Semantic Inspection scope, tool poisoning and tool shadowing.
-- Module 6: RBI destination matching, isolate action, policy precedence, steering, isolated-session behavior and troubleshooting.
-- Module 7: endpoint integration, device identity, posture signals, agent health, signal freshness, policy consumption and remediation.
-- Module 8: end-to-end advanced-security troubleshooting; identity, steering, policy, inspection, verdict, enforcement and telemetry sequence; DLP, file inspection, malware analytics, AI Guardrails, RBI and endpoint posture; five ABC Corp cross-feature scenarios; decision tree, production checklist and knowledge check.
+- Phase 7: DLP, file inspection/content analysis, cloud malware protection, Secure Malware Analytics, AI Guardrails, RBI, endpoint integration and advanced troubleshooting.
+- Phase 8 Module 1 draft: VPNaaS versus ZTA, Cisco Secure Client, TLS/DTLS and IKEv2, SAML/RADIUS/certificate authentication, user and machine tunnels, full/split tunnel, DNS, regional IP pools, NTG routing, return paths and ABC Corp design.
 
 ## Evidence status
 This file records learning status only. It does not assert that features have been configured or verified in a live tenant. Keep these evidence levels separate:
 - **Studied:** covered in lesson notes and knowledge checks.
 - **Practiced:** completed in a repeatable lab or simulation.
-- **Tenant-verified:** observed in an authorized Cisco Secure Access tenant with timestamped evidence.
+- **Tenant-verified:** observed in an authorized tenant with timestamped evidence.
 - **Proposed:** design recommendation not yet implemented or verified.
 
 ## Next learning objective
-Begin Phase 8 — VPN and Remote Access. Continue with complete module-sized notes, architecture, enterprise scenarios, knowledge checks, troubleshooting and sources.
+Work through the Phase 8 Module 1 lesson and knowledge check. Then deepen VPN profile configuration, authentication, client deployment and hands-on validation before marking the module completed study.

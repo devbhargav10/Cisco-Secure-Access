@@ -11,7 +11,7 @@ The repository uses one canonical folder for each of the 11 phases. Folder names
 | [Phase 5 — Internet Security](phase-05-internet-security/README.md) | SWG, PAC, DNS, TLS, threat protection and monitoring | Completed study |
 | [Phase 6 — Zero Trust Private Access](phase-06-zero-trust-private-access/README.md) | ZTA, connectors, private resources, policy and operations | Passed / completed study |
 | [Phase 7 — Advanced Security](phase-07-advanced-security/README.md) | DLP, file inspection, malware, AI Guardrails, RBI and endpoint integration | Completed study — Modules 1–8 (8/8) |
-| [Phase 8 — VPN and Remote Access](phase-08-vpn-remote-access/README.md) | Remote access architecture and operations | Planned — not yet studied |
+| [Phase 8 — VPN and Remote Access](phase-08-vpn-remote-access/README.md) | VPNaaS, remote identity, traffic steering, routing and operations | In progress — Module 1 lesson draft |
 | [Phase 9 — Monitoring and Troubleshooting](phase-09-monitoring-and-troubleshooting/README.md) | Reporting, telemetry and incident investigation | Planned — not yet studied |
 | [Phase 10 — Integrations and Automation](phase-10-integrations-and-automation/README.md) | APIs, identity integrations and automation | Planned — not yet studied |
 | [Phase 11 — Production Engineering](phase-11-production-engineering/README.md) | HLD/LLD, resilience, rollout and operational readiness | Planned — not yet studied |
