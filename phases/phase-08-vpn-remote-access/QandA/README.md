@@ -1,3 +1,8 @@
-# Phase 8 — QandA
+# Phase 8 — Q&A
 
-Reserved for remote-access questions and answers as the phase is taught.
+Phase-level Q&A is organized by module to keep answers close to their lessons.
+
+## Module Q&A
+- [Module 1 — Remote Access VPN Architecture](../module-01-remote-access-architecture/QandA/README.md)
+
+Add later module Q&A here as the corresponding lessons are completed. Keep product-specific claims tied to current Cisco documentation and distinguish documented behavior from lab observations.
