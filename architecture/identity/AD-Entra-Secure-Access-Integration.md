@@ -43,6 +43,8 @@ flowchart TB
 | Cisco User Management for Secure Access | Uses SCIM to provision users and groups from Entra ID | Does not authenticate the VPN tunnel merely by provisioning |
 | Cisco Secure Access | Stores provisioned identities for policy and reporting | Does not infer authorization simply because a user exists |
 
+For Entra-only cloud-to-cloud user/group provisioning, Cisco states that an on-premises Cisco AD Connector is not required. The Microsoft Entra Connect Sync / Cloud Sync component remains responsible for synchronizing the on-premises directory into Entra ID; it is not a Cisco AD Connector.
+
 **Key distinction:** AD → Entra synchronization is a Microsoft hybrid-identity operation. Entra → Secure Access provisioning is a separate SCIM integration. Entra SAML authentication is a third, separate flow.
 
 ## 2. Prerequisites
