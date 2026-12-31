@@ -30,4 +30,4 @@
 Module 1 is completed for study only. No lab or tenant verification is claimed. Modules 2–6 remain planned.
 
 ## Next
-Proceed to [Module 2 — VPN Profiles, Authentication and Client Deployment](../phase-08-vpn-remote-access/README.md) when the next module is started. Do not mark later modules complete until their lessons and knowledge checks have been completed.
+Module 2 — VPN Profiles, Authentication and Client Deployment is the next planned learning objective. Do not mark later modules complete until their lessons and knowledge checks have been completed.
