@@ -127,6 +127,8 @@ The responsibilities are:
 
 ### Entra SCIM prerequisites and important limits
 
+For Entra-only cloud-to-cloud provisioning of users and groups, Cisco states that an on-premises Cisco AD Connector is not required. Microsoft Entra Connect Sync / Cloud Sync is still used upstream when AD DS is the source directory; it is not the Cisco AD Connector.
+
 For the documented Entra provisioning integration, prepare:
 
 - A Secure Access Full Admin account to create the cloud identity-provider integration.
