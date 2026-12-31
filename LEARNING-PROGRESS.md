@@ -1,11 +1,11 @@
 # Learning Progress
 
-**Last updated:** 19 December 2026
+**Last updated:** 31 December 2026
 
 ## Overall status
 - Phases 1–6: completed learning coverage.
 - Phase 7: completed study — Modules 1–8 (100%).
-- Phase 8: in progress — Module 1 lesson draft, Q&A and troubleshooting playbook added.
+- Phase 8: in progress — Module 1 completed study; Modules 2–6 planned.
 - Phases 9–11: planned / not yet studied.
 
 ## Phase 7 module tracker
@@ -25,16 +25,19 @@
 ## Phase 8 module tracker
 | Module | Topic | Status |
 |---|---|---|
-| 1 | Remote Access VPN Architecture | In progress — initial lesson draft added |
+| 1 | Remote Access VPN Architecture | Completed study — learner confirmed 10 December 2026 |
 | 2 | VPN Profiles, Authentication and Client Deployment | Planned |
 | 3 | Traffic Steering, DNS and Split Tunneling | Planned |
 | 4 | VPNaaS Routing, NTGs and Private Resource Reachability | Planned |
 | 5 | User and Machine Tunnels | Planned |
 | 6 | Resilience, Regional Failover and Operations | Planned |
 
+**Phase 8 study progress: 1/6 modules (16.7%).** This is study completion only, not lab practice or tenant verification.
+
 ## Recent learning additions
 - Phase 7: DLP, file inspection/content analysis, cloud malware protection, Secure Malware Analytics, AI Guardrails, RBI, endpoint integration and advanced troubleshooting.
-- Phase 8 Module 1 draft: VPNaaS versus ZTA, Cisco Secure Client, TLS/DTLS and IKEv2, SAML/RADIUS/certificate authentication, user and machine tunnels, full/split tunnel, DNS, regional IP pools, NTG routing, return paths and ABC Corp design.
+- Phase 8 Module 1: VPNaaS versus ZTA, Secure Client, TLS/DTLS and IKEv2, SAML/RADIUS/certificate authentication, user and machine tunnels, full/split tunnel, DNS, regional IP pools, System IP Pools, NTG routing, return paths and ABC Corp design.
+- Identity architecture reference: AD DS → Entra Connect Sync / Cloud Sync → Entra ID → Secure Access SCIM provisioning, with SAML authentication documented as a separate flow.
 
 ## Evidence status
 This file records learning status only. It does not assert that features have been configured or verified in a live tenant. Keep these evidence levels separate:
@@ -44,4 +47,4 @@ This file records learning status only. It does not assert that features have be
 - **Proposed:** design recommendation not yet implemented or verified.
 
 ## Next learning objective
-Work through the Phase 8 Module 1 lesson and knowledge check. Then deepen VPN profile configuration, authentication, client deployment and hands-on validation before marking the module completed study.
+Proceed to Phase 8 Module 2 — VPN Profiles, Authentication and Client Deployment. Build on Module 1's architecture by examining the actual VPN profile workflow, authentication settings, Secure Client XML/profile deployment, supported platform behavior and validation evidence.
