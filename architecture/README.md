@@ -6,6 +6,7 @@ This directory contains reusable logical designs and the ABC Corp worked example
 - [ABC Corp case study](abc-corp/README.md)
 - [Architecture overview](abc-corp/architecture-overview.md)
 - [Validation plan](abc-corp/validation-plan.md)
+- [Active Directory → Entra ID → Cisco Secure Access identity integration](identity/AD-Entra-Secure-Access-Integration.md)
 
 ## Architecture review checklist
 - Identity source, IdP, provisioning and group ownership

@@ -1,8 +1,8 @@
 # Sources, Evidence and Citation Policy
 
-**Last reviewed:** 19 December 2026
+**Last reviewed:** 31 December 2026
 
-Use current Cisco documentation as the authority for product-specific behaviour. These links are starting points, not a substitute for checking current page content, feature availability, release notes, licensing and tenant configuration.
+Use current Cisco documentation as the authority for product-specific behavior. These links are starting points, not a substitute for checking current page content, release notes, feature availability, licensing and tenant configuration.
 
 ## Official Cisco Secure Access documentation
 
@@ -33,9 +33,17 @@ Use current Cisco documentation as the authority for product-specific behaviour.
 - [Secure Access Onboarding Workflow](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/get-started-secure-access-intro/begin-get-started-with-secure-access-workflow.html) — network tunnels, identity, posture and end-user connectivity.
 - [Cisco Secure Access support and documentation series](https://www.cisco.com/c/en/us/support/security/secure-access/series.html) — configuration guides, release information and support articles.
 
+## Identity, directory and authentication references
+
+- [Provision Users and Groups from Microsoft Entra ID](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/identity-providers-intro/provision_users_and_groups_from_microsoft_entra_id.html) — Entra SCIM prerequisites, supported attributes, limits, provisioning cadence, token refresh and guest-user considerations.
+- [Provision Users, Groups, and Endpoint Devices from Active Directory](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/provisioning-active-dir-intro/provision_users_groups_and_endpoint_devices_from_active_directory.html) — Cisco AD Connector deployment and directory provisioning.
+- [AD Integration with Virtual Appliances](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/provisioning-active-dir-intro/ad_integration_with_virtual_appliances.html) — AD Connector, user/computer login events and IP-to-user/device mappings.
+- [Microsoft Entra Connect Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-azure-ad-connect) — Microsoft hybrid identity synchronization from on-premises AD.
+- [Cisco Secure Access Design Guide — Identity](https://www.cisco.com/c/en/us/solutions/collateral/cisco-validated/security/csa-design-guide.html) — provisioning-source selection, identity matching, SSO and user/device lifecycle.
+
 ## VPN and remote access references
 
-- [Manage Virtual Private Networks](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/vpns-and-proxies-intro/manage-virtual-private-networks.html) — VPN profiles, regions, IP pools, SAML/RADIUS/certificate authentication, traffic steering, DNS/proxy settings and client configuration. Reviewed 19 December 2026.
+- [Manage Virtual Private Networks](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/vpns-and-proxies-intro/manage-virtual-private-networks.html) — VPN profiles, regions, endpoint/System IP pools, regional failover, SAML/RADIUS/certificate authentication, traffic steering, DNS/proxy settings and client configuration. Updated 17 December 2026.
 - [Manage Virtual Private Networks on Cisco Secure Client](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/vpn-on-secure-client-intro/manage_virtual_private_networks_on_cisco_secure_client.html) — VPN XML profile deployment and CA trust. Updated 17 December 2026.
 - [Cisco Secure Access Design Guide](https://www.cisco.com/c/en/us/solutions/collateral/cisco-validated/security/csa-design-guide.html) — VPNaaS user and machine authentication, identity mapping, NTG routing and resilience. Updated 4 December 2026.
 - [Endpoint Data Center Selection](https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/introduction-secure-access-intro/Endpoint_Data_Center_Selection.html) — VPN regional selection behavior.
