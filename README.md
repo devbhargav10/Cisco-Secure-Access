@@ -6,6 +6,7 @@ A structured learning and engineering portfolio connecting product concepts to t
 
 ## Start here
 - [Course roadmap](COURSE-ROADMAP.md)
+- [Future goals — hands-on lab tracker](FUTURE-GOALS.md)
 - [All course phases](phases/README.md)
 - [Depth map](DEPTH-MAP.md)
 - [Learning progress](LEARNING-PROGRESS.md)
